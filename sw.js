@@ -1,5 +1,5 @@
 // ELEMENT by Lilly — service worker (cache basique pour usage hors-ligne / installation PWA)
-const CACHE_NAME = "ebl-cache-v26";
+const CACHE_NAME = "ebl-cache-v30";
 const CORE_ASSETS = [
   "index.html",
   "boutique.html",
@@ -10,7 +10,6 @@ const CORE_ASSETS = [
   "js/main.js",
   "js/catalog.js",
   "js/products.js",
-  "js/ambiance.js",
   "js/elements-scene.js",
   "js/protect.js",
   "assets/img/site/logo.png",

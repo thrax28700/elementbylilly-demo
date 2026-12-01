@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const downloadSvg = document.querySelector("#qr-download-svg");
   if (!input || !renderBox || !window.QRCode) return;
 
-  let color = "#3A342C";
+  let color = "#4E5652";
   let lastSvg = "";
 
   function render(){

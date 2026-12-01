@@ -1,6 +1,6 @@
 // ELEMENT by Lilly — scene animee de l'accueil : les cinq elements prennent vie en fond.
 // Eau : bulles et houle · Terre : poussiere ocre et courbes de niveau · Feu : braises qui montent
-// Air : filets d'air · Ether : poussieres de lumiere reliees entre elles, comme un lien entre toutes choses. Au centre, l'embleme de la marque prend la couleur de l'element. Le choix d'un element pilote aussi l'ambiance sonore.
+// Air : filets d'air · Ether : poussieres de lumiere reliees entre elles, comme un lien entre toutes choses. Au centre, l'embleme de la marque prend la couleur de l'element.
 
 const ELEMENT_COLORS = {
   eau: ["#BFE3F0", "#7CB7D1"],

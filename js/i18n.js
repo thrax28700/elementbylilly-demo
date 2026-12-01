@@ -38,8 +38,6 @@ const I18N = {
     "el.feu.line": "L'éclat de l'or et la lumière des phares, jusque dans les détails.",
     "el.air.line": "Voiles de lin et dessins aériens, pour laisser respirer l'âme.",
     "el.ether.line": "L'esprit, l'énergie universelle : le lien invisible entre toutes choses.",
-    "sound.on": "Couper le son",
-    "sound.off": "Activer le son",
 
 
     "crafts.eyebrow": "Ses savoir-faire",
@@ -55,7 +53,7 @@ const I18N = {
     "craft.cta": "Voir les pièces",
     "explorer.eyebrow": "Explorer",
     "explorer.title": "Choisissez votre élément",
-    "explorer.note": "Chaque création est née d'un élément. Laissez-vous guider par celui qui vous ressemble — l'ambiance sonore le suit.",
+    "explorer.note": "Chaque création est née d'un élément. Laissez-vous guider par celui qui vous ressemble.",
     "explorer.cta": "Tout voir dans la boutique",
     "boutique.elements": "Par élément",
 
@@ -128,6 +126,9 @@ const I18N = {
     "footer.follow": "Nous suivre",
     "footer.rights": "Tous droits réservés.",
     "footer.legal": "Mentions légales",
+    "cookie.text": "Ce site n'utilise aucun cookie de suivi. Seules votre langue et votre sélection sont gardées, sur votre appareil.",
+    "cookie.ok": "Compris",
+    "cookie.more": "En savoir plus",
     "footer.credit": "Site réalisé par",
     "footer.demo": "Prototype de démonstration",
 
@@ -171,8 +172,6 @@ const I18N = {
     "el.feu.line": "The glint of gold and the light of lighthouses, down to the smallest detail.",
     "el.air.line": "Linen sails and airy drawings, to let the soul breathe.",
     "el.ether.line": "Spirit, universal energy: the invisible bond between all things.",
-    "sound.on": "Mute sound",
-    "sound.off": "Turn sound on",
 
 
     "crafts.eyebrow": "Her crafts",
@@ -188,7 +187,7 @@ const I18N = {
     "craft.cta": "See the pieces",
     "explorer.eyebrow": "Explore",
     "explorer.title": "Choose your element",
-    "explorer.note": "Every creation is born from an element. Follow the one that feels like you — the ambient sound follows along.",
+    "explorer.note": "Every creation is born from an element. Follow the one that feels like you.",
     "explorer.cta": "View everything in the shop",
     "boutique.elements": "By element",
 
@@ -261,6 +260,9 @@ const I18N = {
     "footer.follow": "Follow us",
     "footer.rights": "All rights reserved.",
     "footer.legal": "Legal notice",
+    "cookie.text": "This site uses no tracking cookies. Only your language and your selection are kept, on your own device.",
+    "cookie.ok": "Got it",
+    "cookie.more": "Learn more",
     "footer.credit": "Website by",
     "footer.demo": "Demo prototype",
 
@@ -304,8 +306,6 @@ const I18N = {
     "el.feu.line": "El brillo del oro y la luz de los faros, hasta en los detalles.",
     "el.air.line": "Velas de lino y dibujos aéreos, para dejar respirar el alma.",
     "el.ether.line": "El espíritu, la energía universal: el vínculo invisible entre todas las cosas.",
-    "sound.on": "Silenciar",
-    "sound.off": "Activar el sonido",
 
 
     "crafts.eyebrow": "Sus oficios",
@@ -321,7 +321,7 @@ const I18N = {
     "craft.cta": "Ver las piezas",
     "explorer.eyebrow": "Explorar",
     "explorer.title": "Elige tu elemento",
-    "explorer.note": "Cada creación nace de un elemento. Déjate guiar por el que se te parece: el sonido ambiente lo acompaña.",
+    "explorer.note": "Cada creación nace de un elemento. Déjate guiar por el que se te parece.",
     "explorer.cta": "Ver todo en la tienda",
     "boutique.elements": "Por elemento",
 
@@ -394,6 +394,9 @@ const I18N = {
     "footer.follow": "Síguenos",
     "footer.rights": "Todos los derechos reservados.",
     "footer.legal": "Aviso legal",
+    "cookie.text": "Este sitio no utiliza cookies de seguimiento. Solo se guardan tu idioma y tu selección, en tu dispositivo.",
+    "cookie.ok": "Entendido",
+    "cookie.more": "Más información",
     "footer.credit": "Sitio creado por",
     "footer.demo": "Prototipo de demostración",
 
@@ -402,6 +405,7 @@ const I18N = {
 
 const SUPPORTED_LANGS = ["fr", "en", "es"];
 const LANG_LABELS = { fr: "Français", en: "English", es: "Español" };
+const LANG_FLAGS = { fr: "fr", en: "gb", es: "es" };
 
 function getCurrentLang(){
   let stored = null;
@@ -435,7 +439,12 @@ function applyTranslations(){
   if (titleKey) document.title = t(titleKey);
   const descTag = document.querySelector('meta[name="description"]');
   if (descTag && descTag.getAttribute("data-i18n")) descTag.setAttribute("content", t(descTag.getAttribute("data-i18n")));
-  document.querySelectorAll(".lang-current [data-lang-label]").forEach(el => { el.textContent = LANG_LABELS[lang]; });
+  document.querySelectorAll(".lang-current").forEach(btn => {
+    btn.setAttribute("aria-label", "Langue : " + LANG_LABELS[lang]);
+    btn.setAttribute("title", LANG_LABELS[lang]);
+    const flag = btn.querySelector("[data-lang-flag]");
+    if (flag) flag.setAttribute("src", "assets/img/flags/" + LANG_FLAGS[lang] + ".svg");
+  });
   document.querySelectorAll("[data-lang-option]").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-lang-option") === lang);
   });

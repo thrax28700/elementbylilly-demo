@@ -62,7 +62,7 @@ const CHAT_KB = {
         id: "elements", group: "atelier",
         label: "Pourquoi les cinq éléments ?",
         keywords: ["element", "l'eau", "terre", "feu", "l'air", "ether", "nature", "inspir"],
-        answer: "ELEMENT, ce sont l'eau, la terre, le feu, l'air et l'éther, cet esprit qui relie toutes choses. Chaque création naît de l'un d'eux : le bleu des vagues, l'ocre de la roche, l'éclat doré d'un bijou ou la lumière d'un phare, la légèreté d'une voile. Sur la page d'accueil, vous pouvez choisir votre élément : l'ambiance sonore change avec lui.",
+        answer: "ELEMENT, ce sont l'eau, la terre, le feu, l'air et l'éther, cet esprit qui relie toutes choses. Chaque création naît de l'un d'eux : le bleu des vagues, l'ocre de la roche, l'éclat doré d'un bijou ou la lumière d'un phare, la légèreté d'une voile. Sur la page d’accueil, vous pouvez choisir votre élément.",
         next: ["bois", "bijoux", "dessins"]
       },
       {
@@ -167,7 +167,7 @@ const CHAT_KB = {
         id: "elements", group: "atelier",
         label: "Why the five elements?",
         keywords: ["element", "water", "earth", "fire", "ether", "nature", "inspir"],
-        answer: "ELEMENT means water, earth, fire, air and ether, the spirit that connects all things. Each creation is born from one of them: the blue of the waves, the ochre of the rock, the golden glint of a jewel or the light of a lighthouse, the lightness of a sail. On the home page you can choose your element: the ambient sound changes with it.",
+        answer: "ELEMENT means water, earth, fire, air and ether, the spirit that connects all things. Each creation is born from one of them: the blue of the waves, the ochre of the rock, the golden glint of a jewel or the light of a lighthouse, the lightness of a sail. On the home page you can choose your element.",
         next: ["bois", "bijoux", "dessins"]
       },
       {
@@ -272,7 +272,7 @@ const CHAT_KB = {
         id: "elements", group: "atelier",
         label: "¿Por qué los cinco elementos?",
         keywords: ["elemento", "agua", "tierra", "fuego", "eter", "naturaleza", "inspir"],
-        answer: "ELEMENT son el agua, la tierra, el fuego, el aire y el éter, ese espíritu que une todas las cosas. Cada creación nace de uno de ellos: el azul de las olas, el ocre de la roca, el brillo dorado de una joya o la luz de un faro, la ligereza de una vela. En la página de inicio puedes elegir tu elemento: el sonido ambiente cambia con él.",
+        answer: "ELEMENT son el agua, la tierra, el fuego, el aire y el éter, ese espíritu que une todas las cosas. Cada creación nace de uno de ellos: el azul de las olas, el ocre de la roca, el brillo dorado de una joya o la luz de un faro, la ligereza de una vela. En la página de inicio puedes elegir tu elemento.",
         next: ["bois", "bijoux", "dessins"]
       },
       {

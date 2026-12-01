@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Video de "Notre histoire" : boutons de lecture, et ambiance du site en sourdine pendant la video
+  // Video de "Notre histoire" : boutons de lecture
   const storyVideo = document.querySelector("[data-story-video]");
   if (storyVideo) {
     const frame = storyVideo.closest(".story-video-frame");
@@ -64,12 +64,33 @@ document.addEventListener("DOMContentLoaded", () => {
     storyVideo.addEventListener("play", () => {
       storyVideo.controls = true;
       frame.classList.add("is-playing");
-      if (typeof Ambiance !== "undefined") Ambiance.duck(true);
     });
-    ["pause", "ended"].forEach(type => storyVideo.addEventListener(type, () => {
-      if (type === "ended") frame.classList.remove("is-playing");
-      if (typeof Ambiance !== "undefined") Ambiance.duck(false);
-    }));
+    storyVideo.addEventListener("ended", () => frame.classList.remove("is-playing"));
+  }
+
+  // Petit message d'information sur les cookies (aucun cookie de suivi : simple information, affichee une seule fois)
+  let noticeSeen = false;
+  try { noticeSeen = localStorage.getItem("ebl_cookie_notice") === "ok"; } catch(e){}
+  if (!noticeSeen && !/qrcode\.html$/.test(location.pathname)) {
+    const notice = document.createElement("div");
+    notice.className = "cookie-notice";
+    notice.setAttribute("role", "region");
+    notice.setAttribute("aria-label", "Cookies");
+    notice.innerHTML = '<p><span data-cookie-text></span> <a href="mentions-legales.html" data-cookie-more></a></p><button type="button" class="btn btn-primary" data-cookie-ok></button>';
+    const fill = () => {
+      notice.querySelector("[data-cookie-text]").textContent = t("cookie.text");
+      notice.querySelector("[data-cookie-more]").textContent = t("cookie.more");
+      notice.querySelector("[data-cookie-ok]").textContent = t("cookie.ok");
+    };
+    fill();
+    document.addEventListener("langchange", fill);
+    notice.querySelector("[data-cookie-ok]").addEventListener("click", () => {
+      try { localStorage.setItem("ebl_cookie_notice", "ok"); } catch(e){}
+      notice.classList.add("is-hidden");
+      setTimeout(() => notice.remove(), 300);
+    });
+    document.body.appendChild(notice);
+    requestAnimationFrame(() => notice.classList.add("is-visible"));
   }
 
   // Enregistrement du service worker (PWA)

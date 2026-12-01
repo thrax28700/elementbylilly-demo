@@ -26,8 +26,6 @@ Les deux solutions sont gratuites à vie pour ce type de site (aucun serveur/pai
 
 **Tester en local** : `python -m http.server 8791` dans ce dossier, puis ouvrir http://localhost:8791.
 
-**Ambiance sonore** : elle est générée en direct par le navigateur (`js/ambiance.js`), il n'y a aucun fichier audio et donc aucun droit d'auteur à gérer. Elle reste coupée tant que le visiteur ne l'active pas (bouton en bas à gauche).
-
 ## 2. Installer le site comme une application mobile
 
 Une fois en ligne : ouvrir le site sur un téléphone (Chrome Android ou Safari iOS), puis :
