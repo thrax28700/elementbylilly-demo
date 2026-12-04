@@ -1,4 +1,8 @@
 // Catalogue ELEMENT by Lilly — genere depuis le site actuel (photos et prix reels)
+// Champs optionnels :
+//   "status": "vendu" ou "reserve"  -> la piece reste visible mais ne peut plus etre achetee
+//   "dimensions": "18 x 12 x 9 cm"   -> affiche sur la fiche (sinon : « sur demande »)
+// Apres modification : node outils/generer-fiches.js
 const PRODUCTS = [
   {
     "id": "le-phare-des-marees",
@@ -38,6 +42,7 @@ const PRODUCTS = [
   },
   {
     "id": "navire-en-bois-flotte",
+    "status": "vendu",
     "category": "decorations-a-poser",
     "name": "Navire en bois flotté",
     "price": 79,
@@ -270,6 +275,7 @@ const PRODUCTS = [
   },
   {
     "id": "boucles-d-oreilles-reve-azur",
+    "status": "reserve",
     "category": "bijoux",
     "name": "Boucles d'oreilles \"Rêve azur\"",
     "price": 25,

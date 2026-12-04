@@ -23,7 +23,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/img/site/icon-192.png">
 <link rel="apple-touch-icon" href="assets/img/site/icon-192.png">
-<link rel="stylesheet" href="css/style.css?v=202612011200">
+<link rel="stylesheet" href="css/style.css?v=202612042022">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -147,12 +147,23 @@
           <li><span class="ms" aria-hidden="true">back_hand</span>Pièce faite main par Émilie</li>
           <li><span class="ms" aria-hidden="true">eco</span>Atelier à Saint-Georges-sur-Eure (28), près de Chartres</li>
           <li><span class="ms" aria-hidden="true">diamond</span>Éléments : <a href="boutique.html?el=terre">Terre</a> · <a href="boutique.html?el=air">Air</a></li>
+          <li><span class="ms" aria-hidden="true">straighten</span>Dimensions : précisées sur demande</li>
         </ul>
         <div class="pp-actions">
-          <button class="btn btn-primary" type="button" data-page-add data-add-id="voilier-en-bois-flotte-et-voile-en-toile-de-lin"><span data-add-label>Ajouter à ma sélection</span></button>
-          <a class="btn btn-outline" href="contact.html?items=voilier-en-bois-flotte-et-voile-en-toile-de-lin">Poser une question</a>
+          <button class="btn btn-primary" type="button" data-page-add data-add-id="voilier-en-bois-flotte-et-voile-en-toile-de-lin"><span data-add-label>Ajouter au panier</span></button>
+          <button class="btn btn-outline" type="button" data-buy-now="voilier-en-bois-flotte-et-voile-en-toile-de-lin">Acheter maintenant</button>
         </div>
-        <p class="modal-note" data-i18n="product.note">Cette boutique est une démonstration : pour commander, envoyez votre sélection via le formulaire de contact — aucun paiement n'est demandé ici.</p>
+        <ul class="pp-trust">
+          <li><span class="ms" aria-hidden="true">package_2</span><span data-i18n="trust.packed">Emballage soigné, prêt à offrir</span></li>
+          <li><span class="ms" aria-hidden="true">local_shipping</span><a href="livraison.html">Envoi suivi ou retrait à l'atelier</a></li>
+          <li><span class="ms" aria-hidden="true">lock</span><span data-i18n="trust.secure">Paiement sécurisé</span></li>
+          <li><span class="ms" aria-hidden="true">undo</span><a href="cgv.html#retractation" data-i18n="trust.return">14 jours pour changer d'avis</a></li>
+        </ul>
+        <div class="pp-more">
+          <a href="contact.html?items=voilier-en-bois-flotte-et-voile-en-toile-de-lin">Poser une question sur cette pièce</a>
+          <a href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Felementbylilly.fr%2Fcreations%2Fvoilier-en-bois-flotte-et-voile-en-toile-de-lin.html&media=https%3A%2F%2Felementbylilly.fr%2Fassets%2Fimg%2Fproducts%2Fvoilier-en-bois-flott-et-voile-en-toile-de-lin.jpg&description=Voilier%20en%20bois%20flott%C3%A9%20et%20voile%20en%20toile%20de%20lin%20%E2%80%94%20ELEMENT%20by%20Lilly" target="_blank" rel="noopener">Épingler sur Pinterest</a>
+        </div>
+        <p class="modal-note" data-i18n="product.note">Démonstration : le paiement est simulé, aucune somme n'est prélevée.</p>
       </div>
     </article>
     <section class="pp-related">
@@ -170,8 +181,8 @@
           <h3 class="product-title"><a href="creations/maison-en-bois.html">Maison en bois</a></h3>
           <div class="product-price">80,00 €</div>
         </div>
-        <div class="product-card">
-          <a class="product-media" href="creations/navire-en-bois-flotte.html"><img src="assets/img/products/navire-en-bois-flott.jpg" alt="Navire en bois flotté, décoration faite main" loading="lazy"></a>
+        <div class="product-card is-vendu">
+          <a class="product-media" href="creations/navire-en-bois-flotte.html"><img src="assets/img/products/navire-en-bois-flott.jpg" alt="Navire en bois flotté, décoration faite main" loading="lazy"><span class="product-badge badge-vendu" data-i18n="status.vendu">Vendu</span></a>
           <span class="product-cat">Décorations à poser</span>
           <h3 class="product-title"><a href="creations/navire-en-bois-flotte.html">Navire en bois flotté</a></h3>
           <div class="product-price">79,00 €</div>
@@ -187,22 +198,6 @@
   </div>
 </main>
 
-<div class="selection-overlay"></div>
-<aside class="selection-panel">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <h3 data-i18n="selection.title" style="margin:0">Ma sélection</h3>
-    <button class="selection-close" aria-label="Fermer" style="background:none;border:0;font-size:1.4rem;cursor:pointer">&times;</button>
-  </div>
-  <div class="selection-list"></div>
-  <div style="border-top:1px solid var(--line); padding-top:16px;">
-    <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
-      <span data-i18n="selection.total">Total indicatif</span>
-      <strong class="selection-total-value">0,00 €</strong>
-    </div>
-    <button class="btn btn-primary selection-send-btn" style="width:100%; justify-content:center; margin-bottom:10px;" data-i18n="selection.cta">Envoyer ma demande</button>
-    <button class="btn btn-outline selection-clear-btn" style="width:100%; justify-content:center;" data-i18n="selection.clear">Vider la sélection</button>
-  </div>
-</aside>
 
 <footer class="site-footer">
   <div class="container">
@@ -241,7 +236,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> ELEMENT by Lilly — <span data-i18n="footer.rights">Tous droits réservés.</span></span>
-      <span class="footer-legal"><a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a> · SIRET 990 853 590 00018</span>
+      <span class="footer-legal"><a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a> · <a href="cgv.html" data-i18n="footer.cgv">CGV</a> · <a href="livraison.html" data-i18n="footer.shipping">Livraison et retours</a> · SIRET 990 853 590 00018</span>
       <a class="footer-credit" href="https://artnumérique.fr" target="_blank" rel="noopener" title="ARTNumérique, création de sites à Chartres">
         <span data-i18n="footer.credit">Site réalisé par</span>
         <img src="assets/img/site/artnumerique.png" alt="ARTNumérique" width="52" height="15" loading="lazy">
@@ -251,11 +246,11 @@
   </div>
 </footer>
 
-<script src="js/products.js?v=202612011200"></script>
-<script src="js/i18n.js?v=202612011200"></script>
-<script src="js/protect.js?v=202612011200"></script>
-<script src="js/catalog.js?v=202612011200"></script>
-<script src="js/main.js?v=202612011200"></script>
-<script src="js/chatbot.js?v=202612011200"></script>
+<script src="js/products.js?v=202612042022"></script>
+<script src="js/i18n.js?v=202612042022"></script>
+<script src="js/protect.js?v=202612042022"></script>
+<script src="js/catalog.js?v=202612042022"></script>
+<script src="js/main.js?v=202612042022"></script>
+<script src="js/chatbot.js?v=202612042022"></script>
 </body>
 </html>

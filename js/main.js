@@ -68,6 +68,16 @@ document.addEventListener("DOMContentLoaded", () => {
     storyVideo.addEventListener("ended", () => frame.classList.remove("is-playing"));
   }
 
+  // Bandeau discret : la boutique est une demonstration (paiements simules)
+  const siteHeader = document.querySelector(".site-header");
+  if (siteHeader && typeof SHOP !== "undefined" && SHOP.demo) {
+    const ribbon = document.createElement("div");
+    ribbon.className = "demo-ribbon";
+    ribbon.setAttribute("data-i18n", "demo.ribbon");
+    ribbon.textContent = t("demo.ribbon");
+    siteHeader.before(ribbon);
+  }
+
   // Petit message d'information sur les cookies (aucun cookie de suivi : simple information, affichee une seule fois)
   let noticeSeen = false;
   try { noticeSeen = localStorage.getItem("ebl_cookie_notice") === "ok"; } catch(e){}

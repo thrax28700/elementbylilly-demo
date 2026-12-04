@@ -26,6 +26,8 @@ const url = (p) => `creations/${slug(p)}.html`;
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const price = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
 const list = (items) => items.length < 2 ? items.join("") : items.slice(0, -1).join(", ") + " et " + items[items.length - 1];
+const STATUS = { vendu: "Vendu", reserve: "Réservé" };
+const AVAILABILITY = { vendu: "https://schema.org/SoldOut", reserve: "https://schema.org/LimitedAvailability" };
 const quoted = (name) => (name.match(/"([^"]+)"/) || [])[1];
 // Guillemets francais pour l'affichage : Boucles d'oreilles « Bleu de glace »
 const nice = (name) => name.replace(/"([^"]+)"/, "« $1 »");
@@ -58,8 +60,8 @@ const tail = template.slice(template.indexOf("</main>") + "</main>".length);
 
 function card(p){
   return `
-        <div class="product-card">
-          <a class="product-media" href="${url(p)}"><img src="${p.image}" alt="${esc(nice(p.name) + ", " + CAT[p.category].alt)}" loading="lazy"></a>
+        <div class="product-card${p.status ? " is-" + p.status : ""}">
+          <a class="product-media" href="${url(p)}"><img src="${p.image}" alt="${esc(nice(p.name) + ", " + CAT[p.category].alt)}" loading="lazy">${p.status ? `<span class="product-badge badge-${p.status}" data-i18n="status.${p.status}">${STATUS[p.status]}</span>` : ""}</a>
           <span class="product-cat">${CAT[p.category].label}</span>
           <h3 class="product-title"><a href="${url(p)}">${esc(nice(p.name))}</a></h3>
           <div class="product-price">${price(p.price)}</div>
@@ -90,7 +92,7 @@ function page(p){
           "url": pageUrl,
           "priceCurrency": "EUR",
           "price": p.price.toFixed(2),
-          "availability": "https://schema.org/InStock",
+          "availability": AVAILABILITY[p.status] || "https://schema.org/InStock",
           "itemCondition": "https://schema.org/NewCondition",
           "seller": { "@type": "Organization", "name": "ELEMENT by Lilly", "url": BASE }
         }
@@ -122,6 +124,13 @@ function page(p){
     .replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${BASE + p.image}">`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`);
 
+  const share = "https://www.pinterest.com/pin/create/button/?url=" + encodeURIComponent(pageUrl)
+    + "&media=" + encodeURIComponent(BASE + p.image) + "&description=" + encodeURIComponent(nice(p.name) + " — ELEMENT by Lilly");
+  const actions = p.status ? `
+          <button class="btn btn-primary" type="button" data-page-add data-add-id="${p.id}" disabled><span data-add-label>${STATUS[p.status]}</span></button>
+          <a class="btn btn-outline" href="contact.html?items=${p.id}">Une pièce similaire sur mesure ?</a>` : `
+          <button class="btn btn-primary" type="button" data-page-add data-add-id="${p.id}"><span data-add-label>Ajouter au panier</span></button>
+          <button class="btn btn-outline" type="button" data-buy-now="${p.id}">Acheter maintenant</button>`;
   const elements = p.elements.map(e => `<a href="boutique.html?el=${e}">${EL_LABEL[e]}</a>`).join(" · ");
   const main = `<main class="product-page">
   <div class="container">
@@ -140,18 +149,27 @@ function page(p){
       <div class="pp-body">
         <span class="product-cat" data-i18n="cat.${p.category}">${CAT[p.category].label}</span>
         <h1 class="pp-title">${esc(nice(p.name))}</h1>
-        <div class="pp-price">${price(p.price)}</div>
+        <div class="pp-price">${price(p.price)}${p.status ? ` <span class="product-badge badge-${p.status}" data-i18n="status.${p.status}">${STATUS[p.status]}</span>` : ""}</div>
         <div class="pp-desc">${paragraphs.map(t => `<p>${esc(t)}</p>`).join("")}</div>
         <ul class="pp-facts">
           <li><span class="ms" aria-hidden="true">back_hand</span>Pièce faite main par Émilie</li>
           <li><span class="ms" aria-hidden="true">eco</span>Atelier à Saint-Georges-sur-Eure (28), près de Chartres</li>
           <li><span class="ms" aria-hidden="true">diamond</span>Éléments : ${elements}</li>
+          <li><span class="ms" aria-hidden="true">straighten</span>Dimensions : ${p.dimensions ? esc(p.dimensions) : "précisées sur demande"}</li>
         </ul>
-        <div class="pp-actions">
-          <button class="btn btn-primary" type="button" data-page-add data-add-id="${p.id}"><span data-add-label>Ajouter à ma sélection</span></button>
-          <a class="btn btn-outline" href="contact.html?items=${p.id}">Poser une question</a>
+        <div class="pp-actions">${actions}
         </div>
-        <p class="modal-note" data-i18n="product.note">Cette boutique est une démonstration : pour commander, envoyez votre sélection via le formulaire de contact — aucun paiement n'est demandé ici.</p>
+        <ul class="pp-trust">
+          <li><span class="ms" aria-hidden="true">package_2</span><span data-i18n="trust.packed">Emballage soigné, prêt à offrir</span></li>
+          <li><span class="ms" aria-hidden="true">local_shipping</span><a href="livraison.html">Envoi suivi ou retrait à l'atelier</a></li>
+          <li><span class="ms" aria-hidden="true">lock</span><span data-i18n="trust.secure">Paiement sécurisé</span></li>
+          <li><span class="ms" aria-hidden="true">undo</span><a href="cgv.html#retractation" data-i18n="trust.return">14 jours pour changer d'avis</a></li>
+        </ul>
+        <div class="pp-more">
+          <a href="contact.html?items=${p.id}">Poser une question sur cette pièce</a>
+          <a href="${share}" target="_blank" rel="noopener">Épingler sur Pinterest</a>
+        </div>
+        <p class="modal-note" data-i18n="product.note">Démonstration : le paiement est simulé, aucune somme n'est prélevée.</p>
       </div>
     </article>
     ${related.length ? `<section class="pp-related">

@@ -19,21 +19,57 @@ function productsByCategory(cat){
   return PRODUCTS.filter(p => cat === "all" ? true : p.category === cat);
 }
 
-/* ---------- Selection (liste d'envies) ---------- */
+/* ---------- Boutique : reglages ---------- */
+// Tarifs de livraison INDICATIFS (demonstration) : a confirmer par Emilie avant l'ouverture reelle.
+const SHOP = {
+  demo: true,
+  shipping: [
+    { id: "colissimo", price: 6.9, freeFrom: 100 },
+    { id: "retrait", price: 0 }
+  ]
+};
+function isAvailable(p){ return !!p && !p.status; }
+function statusLabel(p){ return p && p.status ? t("status." + p.status) : ""; }
+function shippingCost(option, subtotal){
+  if (!option) return 0;
+  if (option.freeFrom && subtotal >= option.freeFrom) return 0;
+  return option.price;
+}
+
+/* ---------- Panier (garde sur l'appareil du visiteur) ---------- */
 const SELECTION_KEY = "ebl_selection";
 function getSelection(){
-  try { return JSON.parse(localStorage.getItem(SELECTION_KEY)) || []; } catch(e){ return []; }
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(SELECTION_KEY)) || []; } catch(e){}
+  // Une piece vendue ou retiree du catalogue sort automatiquement du panier
+  return list.filter(id => isAvailable(PRODUCTS.find(p => p.id === id)));
 }
 function saveSelection(list){ try { localStorage.setItem(SELECTION_KEY, JSON.stringify(list)); } catch(e){} }
 function isSelected(id){ return getSelection().includes(id); }
+function selectionItems(){ return getSelection().map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean); }
 function toggleSelection(id){
+  if (!isAvailable(PRODUCTS.find(p => p.id === id))) return;
   let list = getSelection();
   if (list.includes(id)) list = list.filter(x => x !== id);
-  else list.push(id);
+  else { list.push(id); bumpCart(); }
   saveSelection(list);
   updateSelectionUI();
 }
+function addToSelection(id){ if (!isSelected(id)) toggleSelection(id); }
 function clearSelection(){ saveSelection([]); updateSelectionUI(); }
+
+// Petit signe sur l'icone du panier quand on ajoute une piece
+function bumpCart(){
+  document.querySelectorAll(".selection-toggle").forEach(btn => {
+    btn.classList.remove("is-bumped"); void btn.offsetWidth; btn.classList.add("is-bumped");
+  });
+}
+
+function addButtonLabel(id){
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!isAvailable(p)) return statusLabel(p);
+  return isSelected(id) ? t("product.added") : t("product.add");
+}
 
 function updateSelectionUI(){
   const list = getSelection();
@@ -43,11 +79,44 @@ function updateSelectionUI(){
   });
   document.querySelectorAll("[data-add-id]").forEach(btn => {
     const id = btn.getAttribute("data-add-id");
+    const p = PRODUCTS.find(x => x.id === id);
+    btn.disabled = !isAvailable(p);
     btn.classList.toggle("added", list.includes(id));
     const label = btn.querySelector("[data-add-label]");
-    if (label) label.textContent = list.includes(id) ? t("product.added") : t("product.add");
+    if (label) label.textContent = addButtonLabel(id);
   });
   renderSelectionPanel();
+  document.dispatchEvent(new CustomEvent("cartchange"));
+}
+
+// Le panneau du panier est construit ici, pour etre le meme sur toutes les pages
+function ensureCartPanel(){
+  if (document.querySelector(".selection-panel")) return;
+  const overlay = document.createElement("div");
+  overlay.className = "selection-overlay";
+  const panel = document.createElement("aside");
+  panel.className = "selection-panel";
+  panel.setAttribute("aria-labelledby", "cart-title");
+  panel.innerHTML = `
+    <div class="selection-head">
+      <h3 id="cart-title" data-cart-text="selection.title"></h3>
+      <button class="selection-close" type="button" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="selection-list"></div>
+    <div class="selection-foot">
+      <div class="selection-total"><span data-cart-text="selection.total"></span><strong class="selection-total-value">0,00 €</strong></div>
+      <p class="selection-shipnote" data-cart-text="selection.shipnote"></p>
+      <a class="btn btn-primary selection-checkout-btn" href="commande.html" data-cart-text="selection.checkout"></a>
+      <button class="btn btn-outline selection-send-btn" type="button" data-cart-text="selection.cta"></button>
+      <button class="selection-clear-btn" type="button" data-cart-text="selection.clear"></button>
+    </div>`;
+  document.body.appendChild(overlay);
+  document.body.appendChild(panel);
+  fillCartTexts();
+  document.addEventListener("langchange", fillCartTexts);
+}
+function fillCartTexts(){
+  document.querySelectorAll("[data-cart-text]").forEach(el => { el.textContent = t(el.getAttribute("data-cart-text")); });
 }
 
 function renderSelectionPanel(){
@@ -55,8 +124,7 @@ function renderSelectionPanel(){
   if (!panel) return;
   const listEl = panel.querySelector(".selection-list");
   const totalEl = panel.querySelector(".selection-total-value");
-  const ids = getSelection();
-  const items = ids.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+  const items = selectionItems();
   listEl.innerHTML = "";
   if (!items.length) {
     listEl.innerHTML = `<div class="selection-empty">${t("selection.empty")}</div>`;
@@ -65,42 +133,38 @@ function renderSelectionPanel(){
       const row = document.createElement("div");
       row.className = "selection-item";
       row.innerHTML = `
-        <img src="${p.image}" alt="${p.name}">
+        <a href="${productUrl(p)}"><img src="${p.image}" alt="${productAlt(p)}"></a>
         <div>
-          <div class="product-title" style="font-size:1rem">${p.name}</div>
+          <a class="product-title" href="${productUrl(p)}">${p.name}</a>
           <div class="product-price">${formatPrice(p.price)}</div>
         </div>
-        <button class="remove" aria-label="Retirer" data-remove-id="${p.id}">&times;</button>
+        <button class="remove" type="button" aria-label="${t("selection.remove")}" data-remove-id="${p.id}">&times;</button>
       `;
       listEl.appendChild(row);
     });
   }
-  if (totalEl) {
-    const total = items.reduce((s,p) => s + p.price, 0);
-    totalEl.textContent = formatPrice(total);
-  }
+  if (totalEl) totalEl.textContent = formatPrice(items.reduce((s,p) => s + p.price, 0));
+  panel.querySelector(".selection-foot").classList.toggle("is-empty", !items.length);
   listEl.querySelectorAll("[data-remove-id]").forEach(btn => {
     btn.addEventListener("click", () => toggleSelection(btn.getAttribute("data-remove-id")));
   });
 }
 
+function openCartPanel(){
+  document.querySelector(".selection-panel")?.classList.add("open");
+  document.querySelector(".selection-overlay")?.classList.add("open");
+}
 function wireSelectionPanel(){
+  ensureCartPanel();
   const panel = document.querySelector(".selection-panel");
   const overlay = document.querySelector(".selection-overlay");
-  document.querySelectorAll(".selection-toggle").forEach(btn => {
-    btn.addEventListener("click", () => {
-      panel.classList.add("open");
-      overlay.classList.add("open");
-    });
-  });
-  const closeBtn = panel?.querySelector(".selection-close");
+  document.querySelectorAll(".selection-toggle").forEach(btn => btn.addEventListener("click", openCartPanel));
   const closePanel = () => { panel.classList.remove("open"); overlay.classList.remove("open"); };
-  if (closeBtn) closeBtn.addEventListener("click", closePanel);
-  if (overlay) overlay.addEventListener("click", closePanel);
-  const clearBtn = panel?.querySelector(".selection-clear-btn");
-  if (clearBtn) clearBtn.addEventListener("click", clearSelection);
-  const sendBtn = panel?.querySelector(".selection-send-btn");
-  if (sendBtn) sendBtn.addEventListener("click", () => {
+  panel.querySelector(".selection-close").addEventListener("click", closePanel);
+  overlay.addEventListener("click", closePanel);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
+  panel.querySelector(".selection-clear-btn").addEventListener("click", clearSelection);
+  panel.querySelector(".selection-send-btn").addEventListener("click", () => {
     const ids = getSelection();
     window.location.href = "contact.html" + (ids.length ? ("?items=" + ids.join(",")) : "");
   });
@@ -110,9 +174,10 @@ function wireSelectionPanel(){
 /* ---------- Rendu des cartes produit ---------- */
 function productCardHTML(p){
   return `
-    <div class="product-card" data-product-id="${p.id}" data-category="${p.category}">
+    <div class="product-card${p.status ? " is-" + p.status : ""}" data-product-id="${p.id}" data-category="${p.category}">
       <div class="product-media">
         <img src="${p.image}" alt="${productAlt(p)}" loading="lazy">
+        ${p.status ? `<span class="product-badge badge-${p.status}">${statusLabel(p)}</span>` : ""}
         <button class="product-quick" data-quickview-id="${p.id}" aria-label="${t('product.quickview')}">
           <span class="ms" aria-hidden="true">visibility</span>
         </button>
@@ -178,8 +243,9 @@ function openQuickView(id){
   overlay.querySelector(".modal-price").textContent = formatPrice(p.price);
   const addBtn = overlay.querySelector("[data-modal-add]");
   addBtn.setAttribute("data-add-id", p.id);
-  addBtn.querySelector("[data-add-label]").textContent = isSelected(p.id) ? t("product.added") : t("product.add");
-  addBtn.onclick = () => { toggleSelection(p.id); addBtn.querySelector("[data-add-label]").textContent = isSelected(p.id) ? t("product.added") : t("product.add"); };
+  addBtn.disabled = !isAvailable(p);
+  addBtn.querySelector("[data-add-label]").textContent = addButtonLabel(p.id);
+  addBtn.onclick = () => { toggleSelection(p.id); addBtn.querySelector("[data-add-label]").textContent = addButtonLabel(p.id); };
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
 }
@@ -312,7 +378,7 @@ function injectProductListSchema(){
           "@type": "Offer",
           "priceCurrency": "EUR",
           "price": p.price,
-          "availability": "https://schema.org/InStock",
+          "availability": p.status === "vendu" ? "https://schema.org/SoldOut" : p.status === "reserve" ? "https://schema.org/LimitedAvailability" : "https://schema.org/InStock",
           "url": base + productUrl(p)
         }
       }
@@ -416,6 +482,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-pp-thumb]").forEach(b => b.classList.toggle("is-active", b === btn));
   }));
   document.querySelectorAll("[data-page-add]").forEach(btn => btn.addEventListener("click", () => toggleSelection(btn.getAttribute("data-add-id"))));
+  document.querySelectorAll("[data-buy-now]").forEach(btn => btn.addEventListener("click", () => {
+    addToSelection(btn.getAttribute("data-buy-now"));
+    window.location.href = "commande.html";
+  }));
   wireSelectionPanel();
   document.addEventListener("langchange", () => {
     renderMarquee();
