@@ -18,14 +18,11 @@ const CAT = {
   "decorations-a-poser": { label: "Décorations à poser", alt: "décoration faite main" },
   "illustrations": { label: "Illustrations", alt: "dessin original encadré d'Émilie" },
 };
-const EL = { eau: "l'eau", terre: "la terre", feu: "le feu", air: "l'air", ether: "l'éther" };
-const EL_LABEL = { eau: "Eau", terre: "Terre", feu: "Feu", air: "Air", ether: "Éther" };
 
 const slug = (p) => p.id.replace(/-1$/, "");
 const url = (p) => `creations/${slug(p)}.html`;
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const price = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
-const list = (items) => items.length < 2 ? items.join("") : items.slice(0, -1).join(", ") + " et " + items[items.length - 1];
 const STATUS = { vendu: "Vendu", reserve: "Réservé" };
 const AVAILABILITY = { vendu: "https://schema.org/SoldOut", reserve: "https://schema.org/LimitedAvailability" };
 const quoted = (name) => (name.match(/"([^"]+)"/) || [])[1];
@@ -41,17 +38,16 @@ function summary(p){
 }
 
 function description(p){
-  const inspired = `inspirée par ${list(p.elements.map(e => EL[e]))}`;
   const place = "par Émilie, artisane créatrice à Saint-Georges-sur-Eure, près de Chartres";
   if (p.category === "bijoux") {
-    return `Boucles d'oreilles « ${quoted(p.name) || p.name} » façonnées à la main dans l'argile ${place}. Une pièce unique ${inspired}, à porter au quotidien ou à offrir.`;
+    return `Boucles d'oreilles « ${quoted(p.name) || p.name} » façonnées à la main dans l'argile ${place}. Une pièce unique, à porter au quotidien ou à offrir.`;
   }
   if (p.category === "illustrations") {
-    return `« ${p.name} » est un dessin original d'Émilie, artisane créatrice près de Chartres : un trait minutieux, une œuvre encadrée ${inspired}, à accrocher chez soi ou à offrir.`;
+    return `« ${p.name} » est un dessin original d'Émilie, artisane créatrice près de Chartres : un trait minutieux, une œuvre encadrée, à accrocher chez soi ou à offrir.`;
   }
   // Le nom dit deja la matiere ("en bois", "en bois flotte") : on ne la repete pas
   const coastal = /flott|côt|port|phare|voil|navire|pêcheur/i.test(p.name);
-  return `${p.name} : une décoration à poser façonnée à la main ${place}. Une pièce unique ${inspired}${coastal ? ", qui raconte les rivages et les villages de bord de mer" : ", à poser sur une étagère ou à offrir"}.`;
+  return `${p.name} : une décoration à poser façonnée à la main ${place}. Une pièce unique${coastal ? ", qui raconte les rivages et les villages de bord de mer" : ", à poser sur une étagère ou à offrir"}.`;
 }
 
 const template = fs.readFileSync(path.join(ROOT, "boutique.html"), "utf8");
@@ -131,7 +127,6 @@ function page(p){
           <a class="btn btn-outline" href="contact.html?items=${p.id}">Une pièce similaire sur mesure ?</a>` : `
           <button class="btn btn-primary" type="button" data-page-add data-add-id="${p.id}"><span data-add-label>Ajouter au panier</span></button>
           <button class="btn btn-outline" type="button" data-buy-now="${p.id}">Acheter maintenant</button>`;
-  const elements = p.elements.map(e => `<a href="boutique.html?el=${e}">${EL_LABEL[e]}</a>`).join(" · ");
   const main = `<main class="product-page">
   <div class="container">
     <nav class="breadcrumb" aria-label="Fil d'Ariane">
@@ -154,7 +149,6 @@ function page(p){
         <ul class="pp-facts">
           <li><span class="ms" aria-hidden="true">back_hand</span>Pièce faite main par Émilie</li>
           <li><span class="ms" aria-hidden="true">eco</span>Atelier à Saint-Georges-sur-Eure (28), près de Chartres</li>
-          <li><span class="ms" aria-hidden="true">diamond</span>Éléments : ${elements}</li>
           <li><span class="ms" aria-hidden="true">straighten</span>Dimensions : ${p.dimensions ? esc(p.dimensions) : "précisées sur demande"}</li>
         </ul>
         <div class="pp-actions">${actions}
