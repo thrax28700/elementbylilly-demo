@@ -895,7 +895,7 @@ p{ line-height:1.8; }
 [data-bg="terre"]::before{ background-image:url('../assets/img/elements/terre.jpg'); opacity:.42; }
 [data-bg="feu"]::before{ background-image:url('../assets/img/elements/feu.jpg'); opacity:.5; }
 [data-bg="air"]::before{ background-image:url('../assets/img/elements/air.jpg'); opacity:.3; }
-[data-bg="ether"]::before{ background-image:url('../assets/img/elements/ether.jpg'); opacity:.46; }
+[data-bg="ether"]::before{ background-image:url('../assets/img/elements/ether.jpg?v=2'); opacity:.46; }
 
 /* Voile : photo tres pale derriere une section, bords fondus, fixe au defilement */
 .veil{ position:relative; isolation:isolate; }
@@ -913,7 +913,7 @@ p{ line-height:1.8; }
 .veil-eau::before{ background-image:url('../assets/img/elements/eau.jpg'); }
 .veil-terre::before{ background-image:url('../assets/img/elements/terre.jpg'); }
 .veil-air::before{ background-image:url('../assets/img/elements/air.jpg'); }
-.veil-ether::before{ background-image:url('../assets/img/elements/ether.jpg'); }
+.veil-ether::before{ background-image:url('../assets/img/elements/ether.jpg?v=2'); }
 .veil-air::before{ opacity:.18; }
 
 /* "Choisissez votre element" : la photo suit l'onglet choisi */
@@ -933,7 +933,7 @@ p{ line-height:1.8; }
 .explorer[data-mode="feu"] [data-veil="feu"]{ opacity:.14; }
 [data-veil="air"]{ background-image:url('../assets/img/elements/air.jpg'); }
 .explorer[data-mode="air"] [data-veil="air"]{ opacity:.14; }
-[data-veil="ether"]{ background-image:url('../assets/img/elements/ether.jpg'); }
+[data-veil="ether"]{ background-image:url('../assets/img/elements/ether.jpg?v=2'); }
 .explorer[data-mode="ether"] [data-veil="ether"]{ opacity:.14; }
 
 /* Boutique : chaque partie s'ouvre sur un bandeau tres pale de son element */
@@ -945,7 +945,7 @@ p{ line-height:1.8; }
   mask-image:linear-gradient(180deg, #000 0%, transparent 100%);
 }
 #decorations-a-poser::before{ background-image:url('../assets/img/elements/terre.jpg'); }
-#illustrations::before{ background-image:url('../assets/img/elements/ether.jpg'); }
+#illustrations::before{ background-image:url('../assets/img/elements/ether.jpg?v=2'); }
 #bijoux::before{ background-image:url('../assets/img/elements/eau.jpg'); }
 .shop-section-head{ padding:0 24px; }
 
