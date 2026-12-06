@@ -353,7 +353,7 @@ function buildChatWidget(){
     </button>
     <div class="chat-panel" role="dialog" aria-label="Assistant">
       <div class="chat-header">
-        <img class="chat-avatar" src="assets/img/site/logo.png" alt="">
+        <img class="chat-avatar" src="assets/img/site/logo.png?v=2" alt="">
         <div>
           <strong class="chat-title"></strong>
           <span class="chat-subtitle"></span>
