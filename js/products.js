@@ -3,6 +3,7 @@
 //   "status": "vendu" ou "reserve"  -> la piece reste visible mais ne peut plus etre achetee
 //   "dimensions": "18 x 12 x 9 cm"   -> affiche sur la fiche (sinon : « sur demande »)
 //   "price": null                    -> « Prix sur demande » : bouton vers le formulaire de contact
+//   "serie": "dessins"                -> illustration rangee dans la partie « Les dessins » de la galerie
 //   "custom": "panneau"              -> fiche avec configurateur (planches, textes, couleurs) : voir js/panneaux.js
 // Apres modification : node outils/generer-fiches.js
 const PRODUCTS = [
@@ -405,10 +406,343 @@ const PRODUCTS = [
     ]
   },
   {
+    "id": "mandala-ocean-de-perles",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Mandala \"Océan de perles\"",
+    "price": 210,
+    "image": "assets/img/products/mandala-ocean-de-perles-1.jpg",
+    "gallery": [
+      "assets/img/products/mandala-ocean-de-perles-1.jpg",
+      "assets/img/products/mandala-ocean-de-perles-2.jpg",
+      "assets/img/products/mandala-ocean-de-perles-3.jpg",
+      "assets/img/products/mandala-ocean-de-perles-4.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "eau"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Un grand mandala aux bleus profonds, construit autour d'un cœur de galets bleus et d'une étoile à huit branches. Des fleurs ocre, des cercles remplis de bulles et des rayons de perles qui s'échappent sur le papier blanc.",
+      "Chaque bulle reçoit son petit reflet blanc : le dessin semble mouillé, comme une poignée de perles sorties de l'eau.",
+      "Technique : feutres à alcool et encre noire."
+    ]
+  },
+  {
+    "id": "mandala-rose-des-vents",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Mandala \"Rose des vents\"",
+    "price": 210,
+    "image": "assets/img/products/mandala-rose-des-vents-1.jpg",
+    "gallery": [
+      "assets/img/products/mandala-rose-des-vents-1.jpg",
+      "assets/img/products/mandala-rose-des-vents-2.jpg",
+      "assets/img/products/mandala-rose-des-vents-3.jpg",
+      "assets/img/products/mandala-rose-des-vents-4.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "eau",
+      "air"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Au centre, une rose des vents bleu nuit ; autour, des vagues qui s'enroulent, des bulles et des plumes turquoise, dans un écrin bronze et doré.",
+      "Le cadre dessiné reprend les mêmes éventails bleus et dorés : un hommage aux voyages en mer et à l'élément Eau.",
+      "Technique : feutres à alcool, encre et touches métallisées."
+    ]
+  },
+  {
+    "id": "mandala-fleur-de-vie",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Mandala « Fleur de vie »",
+    "price": 210,
+    "image": "assets/img/products/mandala-fleur-de-vie-1.jpg",
+    "gallery": [
+      "assets/img/products/mandala-fleur-de-vie-1.jpg",
+      "assets/img/products/mandala-fleur-de-vie-2.jpg",
+      "assets/img/products/mandala-fleur-de-vie-3.jpg",
+      "assets/img/products/mandala-fleur-de-vie-4.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "terre",
+      "feu"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Une fleur de vie orange vif sur fond vert olive, entourée de pavés cuivrés, de feuilles rayées et de petites fleurs vert d'eau. Huit branches ornées de perles rayonnent vers l'extérieur.",
+      "Un dessin chaleureux et apaisant, aux couleurs de la terre et des feuilles d'automne.",
+      "Technique : feutres à alcool et encre noire."
+    ]
+  },
+  {
+    "id": "mandala-soleil-turquoise",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Mandala « Soleil turquoise »",
+    "price": 210,
+    "image": "assets/img/products/mandala-soleil-turquoise-1.jpg",
+    "gallery": [
+      "assets/img/products/mandala-soleil-turquoise-1.jpg",
+      "assets/img/products/mandala-soleil-turquoise-2.jpg",
+      "assets/img/products/mandala-soleil-turquoise-3.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "feu",
+      "eau"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Un soleil éclatant : cœur rouge et noir, pétales jaune d'or, couronnes de perles turquoise et pointes dorées qui tournent comme une roue.",
+      "Damiers, plumes de paon et petites flammes orange : c'est le dessin le plus vibrant de la série, une ode au Feu.",
+      "Technique : feutres à alcool et encre noire."
+    ]
+  },
+  {
+    "id": "mandala-spirale-de-terre",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Mandala « Spirale de terre »",
+    "price": 210,
+    "image": "assets/img/products/mandala-spirale-de-terre-1.jpg",
+    "gallery": [
+      "assets/img/products/mandala-spirale-de-terre-1.jpg",
+      "assets/img/products/mandala-spirale-de-terre-2.jpg",
+      "assets/img/products/mandala-spirale-de-terre-3.jpg",
+      "assets/img/products/mandala-spirale-de-terre-4.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "terre"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Un mandala décalé, en deux moitiés qui se décollent comme les cernes d'un tronc. Galets rose poudré, damiers cuivrés, pois vert olive et grands cercles chocolat s'enroulent vers un centre en spirale.",
+      "Un jeu d'illusion tout en tons de terre, de cuivre et de bois.",
+      "Technique : feutres à alcool, encre et touches cuivrées."
+    ]
+  },
+  {
+    "id": "mandala-noir-et-or",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Mandala « Noir et or »",
+    "price": 210,
+    "image": "assets/img/products/mandala-noir-et-or-1.jpg",
+    "gallery": [
+      "assets/img/products/mandala-noir-et-or-1.jpg",
+      "assets/img/products/mandala-noir-et-or-2.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "ether",
+      "feu"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Un mandala en noir, gris et blanc, découpé en parts qui semblent glisser les unes sur les autres. Le pointillisme dessine les ombres, et de fines touches dorées viennent éclairer les motifs.",
+      "Une pièce élégante et sobre, qui se marie avec tous les intérieurs.",
+      "Technique : encre noire, pointillisme et touches dorées."
+    ]
+  },
+  {
+    "id": "mandala-jardin-d-ete",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Mandala \"Jardin d'été\"",
+    "price": 210,
+    "image": "assets/img/products/mandala-jardin-d-ete-1.jpg",
+    "gallery": [
+      "assets/img/products/mandala-jardin-d-ete-1.jpg",
+      "assets/img/products/mandala-jardin-d-ete-2.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "terre",
+      "air"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Des pétales vert émeraude et jaune soleil, des feuilles ciselées et des éventails noir et blanc, dans un double cercle doré.",
+      "Une grande fleur lumineuse, comme un jardin en plein été.",
+      "Technique : feutres à alcool, encre et cercle doré."
+    ]
+  },
+  {
+    "id": "elephant-fleur-de-vie",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Éléphant à la fleur de vie",
+    "price": 210,
+    "image": "assets/img/products/elephant-fleur-de-vie-1.jpg",
+    "gallery": [
+      "assets/img/products/elephant-fleur-de-vie-1.jpg",
+      "assets/img/products/elephant-fleur-de-vie-2.jpg"
+    ],
+    "elements": [
+      "terre",
+      "ether"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Un éléphant majestueux, entièrement paré de motifs : fleurs dorées, frises rouges, damiers et rosaces. Derrière lui, une fleur de vie turquoise et jaune cerclée de rouge, comme un soleil.",
+      "Symbole de sagesse et de force tranquille.",
+      "Technique : feutres à alcool et encre noire."
+    ]
+  },
+  {
+    "id": "elephant-de-fete",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Éléphant de fête",
+    "price": 210,
+    "image": "assets/img/products/elephant-de-fete-1.jpg",
+    "gallery": [
+      "assets/img/products/elephant-de-fete-1.jpg",
+      "assets/img/products/elephant-de-fete-2.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "terre",
+      "feu"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Un éléphant habillé pour la fête : coiffe brodée de perles, grand tapis rouge et brun à pompons, bracelets dorés aux chevilles. Autour de lui, des branches fleuries et des baies rouges.",
+      "Le cadre de carreaux en forme de fleurs, rouges, orange et bleus, rappelle les tissus imprimés indiens.",
+      "Technique : feutres à alcool et encre noire."
+    ]
+  },
+  {
+    "id": "paon",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Le Paon",
+    "price": 210,
+    "image": "assets/img/products/paon-1.jpg",
+    "gallery": [
+      "assets/img/products/paon-1.jpg",
+      "assets/img/products/paon-2.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "air",
+      "ether"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Un paon bleu nuit au corps décoré de frises vertes et dorées, porté par une traîne de plumes bleues et de volutes ocre. Au cœur de son aile, une fleur vert d'eau sur un soleil jaune.",
+      "Le cadre géométrique noir, turquoise et or encadre la scène comme une mosaïque.",
+      "Technique : feutres à alcool et encre noire."
+    ]
+  },
+  {
+    "id": "corbeau",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Le Corbeau",
+    "price": 210,
+    "image": "assets/img/products/corbeau-1.jpg",
+    "gallery": [
+      "assets/img/products/corbeau-1.jpg",
+      "assets/img/products/corbeau-2.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "air",
+      "ether"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Un corbeau dessiné plume par plume, posé sur une branche devant une lune bleue et dorée. Des milliers de petits traits et de points donnent tout le relief du plumage.",
+      "En arrière-plan, deux sommets à peine esquissés au crayon : une ambiance calme et mystérieuse.",
+      "Technique : encre noire, crayon, aquarelle bleue et dorée."
+    ]
+  },
+  {
+    "id": "femme-aux-fleurs",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "La Femme aux fleurs",
+    "price": 210,
+    "image": "assets/img/products/femme-aux-fleurs-1.jpg",
+    "gallery": [
+      "assets/img/products/femme-aux-fleurs-1.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "ether",
+      "terre"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Un profil de femme au teint gris perle, une rose pâle dans les cheveux. Sa chevelure se déploie en grands rubans de tissus imprimés aux tons corail, rose et vert, et quelques mèches dessinées au crayon s'envolent.",
+      "Le cadre tressé, cuivre et blanc, prolonge la douceur de la composition.",
+      "Technique : feutres à alcool, crayon et encre."
+    ]
+  },
+  {
+    "id": "france",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Carte \"France\"",
+    "price": 210,
+    "image": "assets/img/products/france-1.jpg",
+    "gallery": [
+      "assets/img/products/france-1.jpg",
+      "assets/img/products/france-2.jpg",
+      "assets/img/products/france-3.jpg",
+      "assets/img/products/france-4.jpg",
+      "assets/img/products/france-5.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "terre",
+      "feu"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Une affiche gourmande et pleine d'humour qui rassemble tout ce qu'on aime en France : la tour Eiffel, le coq, la 2 CV rouge, la baguette, les macarons, le croissant, la lavande, le raisin, la montgolfière, l'escargot à béret…",
+      "Le tout dans un cadre qui rappelle les bords dentelés d'un timbre. Une belle idée de cadeau pour les amoureux de la France ou les amis de l'étranger.",
+      "Technique : feutres à alcool et encre noire."
+    ]
+  },
+  {
+    "id": "italie",
+    "category": "illustrations",
+    "serie": "dessins",
+    "name": "Carte « Italie »",
+    "price": 210,
+    "image": "assets/img/products/italie-1.jpg",
+    "gallery": [
+      "assets/img/products/italie-1.jpg",
+      "assets/img/products/italie-2.jpg",
+      "assets/img/products/italie-3.jpg",
+      "assets/img/products/italie-4.jpg",
+      "assets/img/products/italie-5.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "terre",
+      "feu"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Le pendant italien : le Colisée, la gondole de Venise, la Vespa rouge, la pizza, les citrons, la mandoline, l'huile d'olive, le casque romain, le masque du carnaval… et un « Ciao Bella » pour finir.",
+      "Un cadre timbre aux couleurs du drapeau, vert, blanc et rouge. Une invitation au voyage à accrocher chez soi.",
+      "Technique : feutres à alcool et encre noire."
+    ]
+  },
+  {
     "id": "boucles-d-oreilles-bleu-de-glace-1",
     "status": "vendu",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Bleu de glace\"",
+    "name": "Boucles d'oreilles « Bleu de glace »",
     "price": 28,
     "image": "assets/img/products/boucles-d-oreilles-bleu-de-glace-1.jpg",
     "gallery": [
@@ -467,7 +801,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-eclat-celeste",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Éclat Céleste\"",
+    "name": "Boucles d'oreilles « Éclat Céleste »",
     "price": 30,
     "image": "assets/img/products/boucles-d-oreilles-eclat-celeste-1.jpg",
     "gallery": [
@@ -496,7 +830,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-eclats-d-azur-1",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Éclats d'azur\"",
+    "name": "Boucles d'oreilles « Éclats d'azur »",
     "price": 30,
     "image": "assets/img/products/boucles-d-oreilles-eclats-d-azur-1.jpg",
     "gallery": [
@@ -616,7 +950,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-fleur-de-marbre-bleu-1",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Fleur de marbre bleu\"",
+    "name": "Boucles d'oreilles « Fleur de marbre bleu »",
     "price": 30,
     "image": "assets/img/products/boucles-d-oreilles-fleur-de-marbre-bleu-1.jpg",
     "gallery": [
@@ -645,7 +979,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-marbre-dore-1",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Marbre doré\"",
+    "name": "Boucles d'oreilles « Marbre doré »",
     "price": 28,
     "image": "assets/img/products/boucles-d-oreilles-marbre-dore-1.jpg",
     "gallery": [
@@ -705,7 +1039,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-pastel-d-eau-1",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Pastel d'eau\"",
+    "name": "Boucles d'oreilles « Pastel d'eau »",
     "price": 28,
     "image": "assets/img/products/boucles-d-oreilles-pastel-d-eau-1.jpg",
     "gallery": [
@@ -735,7 +1069,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-reve-azur",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Rêve azur\"",
+    "name": "Boucles d'oreilles « Rêve azur »",
     "price": 25,
     "image": "assets/img/products/boucles-d-oreilles-reve-azur-1.jpg",
     "gallery": [
@@ -860,7 +1194,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-tri-pastel",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Tri-pastel\"",
+    "name": "Boucles d'oreilles « Tri-pastel »",
     "price": 28,
     "image": "assets/img/products/boucles-d-oreilles-tri-pastel-1.jpg",
     "gallery": [

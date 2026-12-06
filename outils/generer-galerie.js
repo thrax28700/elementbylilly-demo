@@ -1,6 +1,6 @@
-// ELEMENT by Lilly — genere galerie.html : les oeuvres d'Emilie qui ne sont pas (encore) en boutique.
-// Pour ajouter une oeuvre : deposer les photos dans assets/img/galerie/ (nom-1.jpg, nom-2.jpg...), completer WORKS ci-dessous,
-// puis lancer :  node outils/generer-galerie.js && node outils/versionner.js && node outils/generer-fiches.js
+// ELEMENT by Lilly — genere galerie.html : les illustrations d'Emilie (tableaux et dessins), toutes en vente avec cadre au choix.
+// Pour ajouter une oeuvre : deposer les photos dans assets/img/products/ (nom-1.jpg, nom-2.jpg...), l'ajouter dans js/products.js
+// (category "illustrations", et "serie": "dessins" pour la partie Les dessins), puis lancer :  node outils/generer-galerie.js && node outils/versionner.js && node outils/generer-fiches.js
 // Les pieces en bois sont en boutique (parties Enfant et Panneaux personnalises) : la galerie montre les dessins.
 
 const fs = require("fs");
@@ -9,164 +9,42 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const BASE = "https://elementbylilly.fr/";
 
-// Les illustrations en vente (js/products.js) ouvrent la galerie, avec leur prix et le choix du cadre sur leur fiche
+// Toutes les oeuvres de la galerie sont des illustrations du catalogue (js/products.js) : prix, cadre au choix et fiche.
 const catalog = fs.readFileSync(path.join(ROOT, "js/products.js"), "utf8");
 const { PRODUCTS } = new Function(catalog + "; return { PRODUCTS };")();
 const euro = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
-const FOR_SALE = PRODUCTS.filter(p => p.category === "illustrations").map(p => ({
-  id: p.id,
-  images: p.gallery || [p.image],
-  title: p.name,
-  product: p,
-  text: [p.description.find(t => t.length > 60)],
-  details: ["Numérotée et certifiée pièce unique", p.dimensions ? "Format " + p.dimensions.replace(/^.*format\s*/i, "") : "", "Sans cadre, cadre bois ou aluminium"].filter(Boolean),
-}));
+const nice = (name) => name.replace(/"([^"]+)"/, "« $1 »");
+const toWork = (p) => {
+  const technique = (p.description.find(t => /^Technique :/.test(t)) || "").replace(/^Technique :\s*/, "").replace(/\.$/, "");
+  return {
+    id: p.id,
+    images: p.gallery || [p.image],
+    title: nice(p.name),
+    product: p,
+    text: p.description.filter(t => t.length > 60 && !/^(Technique|Support) :/.test(t)).slice(0, 2),
+    details: [technique && technique.charAt(0).toUpperCase() + technique.slice(1), p.dimensions ? "Format " + p.dimensions.replace(/^.*format\s*/i, "") : "", "Numérotée et certifiée pièce unique"].filter(Boolean),
+  };
+};
+const ARTS = PRODUCTS.filter(p => p.category === "illustrations");
 
 const SECTIONS = [
   {
     id: "dispo",
-    title: "Disponibles à l'achat",
-    intro: "Des dessins originaux, numérotés et certifiés pièces uniques. À commander sans cadre, avec un cadre bois (+5 €) ou un cadre aluminium (+15 €).",
-    works: FOR_SALE,
+    title: "Les tableaux",
+    intro: "Pointillisme et aquarelle : des œuvres originales, numérotées et certifiées pièces uniques. 210 € sans cadre, cadre bois +5 €, cadre aluminium +15 €.",
+    works: ARTS.filter(p => !p.serie).map(toWork),
   },
   {
     id: "dessins",
     title: "Les dessins",
-    intro: "Mandalas, animaux, portraits et cartes de voyage : des dessins originaux au trait minutieux, numérotés, signés et certifiés par Émilie. Prix et encadrement sur demande.",
-    works: [
-      {
-        id: "mandala-ocean-de-perles", photos: 4,
-        title: "Mandala « Océan de perles »",
-        text: [
-          "Un grand mandala aux bleus profonds, construit autour d'un cœur de galets bleus et d'une étoile à huit branches. Des fleurs ocre, des cercles remplis de bulles et des rayons de perles qui s'échappent sur le papier blanc.",
-          "Chaque bulle reçoit son petit reflet blanc : le dessin semble mouillé, comme une poignée de perles sorties de l'eau.",
-        ],
-        details: ["Feutres à alcool et encre noire", "Format A4"],
-      },
-      {
-        id: "mandala-rose-des-vents", photos: 4,
-        title: "Mandala « Rose des vents »",
-        text: [
-          "Au centre, une rose des vents bleu nuit ; autour, des vagues qui s'enroulent, des bulles et des plumes turquoise, dans un écrin bronze et doré.",
-          "Le cadre dessiné reprend les mêmes éventails bleus et dorés : un hommage aux voyages en mer et à l'élément Eau.",
-        ],
-        details: ["Feutres à alcool, encre et touches métallisées", "Format A4"],
-      },
-      {
-        id: "mandala-fleur-de-vie", photos: 4,
-        title: "Mandala « Fleur de vie »",
-        text: [
-          "Une fleur de vie orange vif sur fond vert olive, entourée de pavés cuivrés, de feuilles rayées et de petites fleurs vert d'eau. Huit branches ornées de perles rayonnent vers l'extérieur.",
-          "Un dessin chaleureux et apaisant, aux couleurs de la terre et des feuilles d'automne.",
-        ],
-        details: ["Feutres à alcool et encre noire", "Format A4"],
-      },
-      {
-        id: "mandala-soleil-turquoise", photos: 3,
-        title: "Mandala « Soleil turquoise »",
-        text: [
-          "Un soleil éclatant : cœur rouge et noir, pétales jaune d'or, couronnes de perles turquoise et pointes dorées qui tournent comme une roue.",
-          "Damiers, plumes de paon et petites flammes orange : c'est le dessin le plus vibrant de la série, une ode au Feu.",
-        ],
-        details: ["Feutres à alcool et encre noire", "Format A4"],
-      },
-      {
-        id: "mandala-spirale-de-terre", photos: 4,
-        title: "Mandala « Spirale de terre »",
-        text: [
-          "Un mandala décalé, en deux moitiés qui se décollent comme les cernes d'un tronc. Galets rose poudré, damiers cuivrés, pois vert olive et grands cercles chocolat s'enroulent vers un centre en spirale.",
-          "Un jeu d'illusion tout en tons de terre, de cuivre et de bois.",
-        ],
-        details: ["Feutres à alcool, encre et touches cuivrées", "Format A4"],
-      },
-      {
-        id: "mandala-noir-et-or", photos: 2,
-        title: "Mandala « Noir et or »",
-        text: [
-          "Un mandala en noir, gris et blanc, découpé en parts qui semblent glisser les unes sur les autres. Le pointillisme dessine les ombres, et de fines touches dorées viennent éclairer les motifs.",
-          "Une pièce élégante et sobre, qui se marie avec tous les intérieurs.",
-        ],
-        details: ["Encre noire, pointillisme et touches dorées", "Format A4"],
-      },
-      {
-        id: "mandala-jardin-d-ete", photos: 2,
-        title: "Mandala « Jardin d'été »",
-        text: [
-          "Des pétales vert émeraude et jaune soleil, des feuilles ciselées et des éventails noir et blanc, dans un double cercle doré.",
-          "Une grande fleur lumineuse, comme un jardin en plein été.",
-        ],
-        details: ["Feutres à alcool, encre et cercle doré", "Format A4"],
-      },
-      {
-        id: "elephant-fleur-de-vie", photos: 2,
-        title: "Éléphant à la fleur de vie",
-        text: [
-          "Un éléphant majestueux, entièrement paré de motifs : fleurs dorées, frises rouges, damiers et rosaces. Derrière lui, une fleur de vie turquoise et jaune cerclée de rouge, comme un soleil.",
-          "Symbole de sagesse et de force tranquille.",
-        ],
-        details: ["Feutres à alcool et encre noire"],
-      },
-      {
-        id: "elephant-de-fete", photos: 2,
-        title: "Éléphant de fête",
-        text: [
-          "Un éléphant habillé pour la fête : coiffe brodée de perles, grand tapis rouge et brun à pompons, bracelets dorés aux chevilles. Autour de lui, des branches fleuries et des baies rouges.",
-          "Le cadre de carreaux en forme de fleurs, rouges, orange et bleus, rappelle les tissus imprimés indiens.",
-        ],
-        details: ["Feutres à alcool et encre noire", "Format A4"],
-      },
-      {
-        id: "paon", photos: 2,
-        title: "Le Paon",
-        text: [
-          "Un paon bleu nuit au corps décoré de frises vertes et dorées, porté par une traîne de plumes bleues et de volutes ocre. Au cœur de son aile, une fleur vert d'eau sur un soleil jaune.",
-          "Le cadre géométrique noir, turquoise et or encadre la scène comme une mosaïque.",
-        ],
-        details: ["Feutres à alcool et encre noire", "Format A4"],
-      },
-      {
-        id: "corbeau", photos: 2,
-        title: "Le Corbeau",
-        text: [
-          "Un corbeau dessiné plume par plume, posé sur une branche devant une lune bleue et dorée. Des milliers de petits traits et de points donnent tout le relief du plumage.",
-          "En arrière-plan, deux sommets à peine esquissés au crayon : une ambiance calme et mystérieuse.",
-        ],
-        details: ["Encre noire, crayon, aquarelle bleue et dorée", "Format A4"],
-      },
-      {
-        id: "femme-aux-fleurs", photos: 1,
-        title: "La Femme aux fleurs",
-        text: [
-          "Un profil de femme au teint gris perle, une rose pâle dans les cheveux. Sa chevelure se déploie en grands rubans de tissus imprimés aux tons corail, rose et vert, et quelques mèches dessinées au crayon s'envolent.",
-          "Le cadre tressé, cuivre et blanc, prolonge la douceur de la composition.",
-        ],
-        details: ["Feutres à alcool, crayon et encre", "Format A4"],
-      },
-      {
-        id: "france", photos: 5,
-        title: "Carte « France »",
-        text: [
-          "Une affiche gourmande et pleine d'humour qui rassemble tout ce qu'on aime en France : la tour Eiffel, le coq, la 2 CV rouge, la baguette, les macarons, le croissant, la lavande, le raisin, la montgolfière, l'escargot à béret…",
-          "Le tout dans un cadre qui rappelle les bords dentelés d'un timbre. Une belle idée de cadeau pour les amoureux de la France ou les amis de l'étranger.",
-        ],
-        details: ["Feutres à alcool et encre noire", "Format A4"],
-      },
-      {
-        id: "italie", photos: 5,
-        title: "Carte « Italie »",
-        text: [
-          "Le pendant italien : le Colisée, la gondole de Venise, la Vespa rouge, la pizza, les citrons, la mandoline, l'huile d'olive, le casque romain, le masque du carnaval… et un « Ciao Bella » pour finir.",
-          "Un cadre timbre aux couleurs du drapeau, vert, blanc et rouge. Une invitation au voyage à accrocher chez soi.",
-        ],
-        details: ["Feutres à alcool et encre noire", "Format A4"],
-      },
-    ],
+    intro: "Mandalas, animaux, portraits et cartes de voyage : des dessins originaux au trait minutieux, numérotés, signés et certifiés par Émilie. 210 € sans cadre, cadre bois +5 €, cadre aluminium +15 €.",
+    works: ARTS.filter(p => p.serie === "dessins").map(toWork),
   },
 ];
 
+
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const photo = (w, i) => `assets/img/galerie/${w.id}-${i}.jpg`;
-const photosOf = (w) => w.images || Array.from({ length: w.photos }, (_, i) => photo(w, i + 1));
+const photosOf = (w) => w.images;
 const STATUS = { vendu: "Vendu", reserve: "Réservé" };
 
 function work(w){
@@ -199,7 +77,7 @@ const main = `<main>
     <div class="container">
       <span class="eyebrow" data-i18n="galerie.eyebrow">L'atelier en images</span>
       <h1 data-i18n="galerie.title">Galerie des créations</h1>
-      <p class="lead" data-i18n="galerie.lead">Des pièces uniques, déjà parties ou encore à l'atelier. Une œuvre vous plaît ? Émilie peut vous indiquer son prix ou créer une pièce dans le même esprit.</p>
+      <p class="lead" data-i18n="galerie.lead">Des œuvres originales, numérotées, signées et certifiées pièces uniques. Choisissez votre dessin, puis son cadre : sans cadre, bois ou aluminium.</p>
     </div>
   </section>
 ${SECTIONS.map(s => `
@@ -228,7 +106,7 @@ const start = html.indexOf("<main>"), end = html.indexOf("</main>") + "</main>".
 html = html.slice(0, start) + main + html.slice(end);
 
 const title = "Galerie des créations : mandalas et dessins originaux | ELEMENT by Lilly";
-const desc = "Dessins originaux numérotés et certifiés, à commander avec ou sans cadre. Les créations d'Émilie en images : mandalas, éléphants, paon, corbeau, cartes France et Italie, eucalyptus et femme aux fleurs.";
+const desc = "Mandalas, éléphants, paon, corbeau, cartes France et Italie, pointillisme et aquarelle : des œuvres originales d'Émilie, numérotées et certifiées, à commander avec ou sans cadre.";
 html = html
   .replace(/<html lang="fr"[^>]*>/, '<html lang="fr" data-title-key="meta.galerie.title">')
   .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
