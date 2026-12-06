@@ -383,6 +383,28 @@ const PRODUCTS = [
     ]
   },
   {
+    "id": "eucalyptus",
+    "category": "illustrations",
+    "name": "Eucalyptus",
+    "price": 210,
+    "image": "assets/img/products/eucalyptus-1.jpg",
+    "gallery": [
+      "assets/img/products/eucalyptus-1.jpg",
+      "assets/img/products/eucalyptus-2.jpg"
+    ],
+    "dimensions": "format A4",
+    "elements": [
+      "terre",
+      "air"
+    ],
+    "description": [
+      "Pièce unique artisanale.",
+      "Des branches d'eucalyptus peintes à l'aquarelle, dans des verts d'eau tout en transparence. Les feuilles rondes se superposent légèrement, avec de fines nervures laissées en blanc.",
+      "Présentée sous passe-partout, une touche de nature douce et apaisante pour un salon, une chambre ou une entrée.",
+      "Technique : aquarelle."
+    ]
+  },
+  {
     "id": "boucles-d-oreilles-bleu-de-glace-1",
     "status": "vendu",
     "category": "bijoux",

@@ -143,15 +143,6 @@ const SECTIONS = [
         details: ["Feutres à alcool, crayon et encre", "Format A4"],
       },
       {
-        id: "eucalyptus", photos: 2,
-        title: "Eucalyptus à l'aquarelle",
-        text: [
-          "Des branches d'eucalyptus peintes à l'aquarelle, dans des verts d'eau tout en transparence. Les feuilles rondes se superposent légèrement, avec de fines nervures laissées en blanc.",
-          "Présenté sous passe-partout dans un cadre doré : une touche de nature douce et apaisante.",
-        ],
-        details: ["Aquarelle", "Encadré, cadre doré"],
-      },
-      {
         id: "france", photos: 5,
         title: "Carte « France »",
         text: [

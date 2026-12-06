@@ -165,6 +165,14 @@
     <image:image><image:loc>https://elementbylilly.fr/assets/img/products/resilience-1.jpg</image:loc><image:title>Résilience</image:title></image:image>
   </url>
   <url>
+    <loc>https://elementbylilly.fr/creations/eucalyptus.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://elementbylilly.fr/assets/img/products/eucalyptus-1.jpg</image:loc><image:title>Eucalyptus</image:title></image:image>
+    <image:image><image:loc>https://elementbylilly.fr/assets/img/products/eucalyptus-2.jpg</image:loc><image:title>Eucalyptus</image:title></image:image>
+  </url>
+  <url>
     <loc>https://elementbylilly.fr/creations/boucles-d-oreilles-bleu-de-glace.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
