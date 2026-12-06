@@ -12,6 +12,7 @@ function productUrl(p){ return "creations/" + p.id.replace(/-1$/, "") + ".html";
 function productAlt(p){
   if (p.category === "bijoux") return p.name + ", boucles d'oreilles faites main en argile";
   if (p.category === "illustrations") return p.name + ", dessin original encadré d'Émilie";
+  if (p.category === "decorations-murales") return p.name + ", décoration murale faite main";
   return p.name + ", décoration faite main";
 }
 

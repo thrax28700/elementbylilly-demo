@@ -16,6 +16,7 @@ const { PRODUCTS } = new Function(catalog + "; return { PRODUCTS };")();
 const CAT = {
   "bijoux": { label: "Bijoux", alt: "boucles d'oreilles faites main en argile" },
   "decorations-a-poser": { label: "Décorations à poser", alt: "décoration faite main" },
+  "decorations-murales": { label: "Décorations murales", alt: "décoration murale faite main" },
   "illustrations": { label: "Illustrations", alt: "dessin original encadré d'Émilie" },
 };
 
@@ -32,7 +33,7 @@ const nice = (name) => name.replace(/"([^"]+)"/, "« $1 »");
 // Description courte pour Google : le texte d'Émilie s'il existe (coupé proprement), sinon un texte généré
 function summary(p){
   if (!p.description) return description(p);
-  const first = p.description[0];
+  const first = p.description.filter(t => !/^- |:$/.test(t)).join(" ");
   if (first.length <= 158) return first;
   return first.slice(0, first.lastIndexOf(" ", 155)).replace(/[,;:]$/, "") + "…";
 }
@@ -48,6 +49,19 @@ function description(p){
   // Le nom dit deja la matiere ("en bois", "en bois flotte") : on ne la repete pas
   const coastal = /flott|côt|port|phare|voil|navire|pêcheur/i.test(p.name);
   return `${p.name} : une décoration à poser façonnée à la main ${place}. Une pièce unique${coastal ? ", qui raconte les rivages et les villages de bord de mer" : ", à poser sur une étagère ou à offrir"}.`;
+}
+
+// Texte d'Émilie : une ligne par paragraphe, « Titre : » devient un intertitre, « - … » une liste a puces
+function richText(lines){
+  let html = "", list = [];
+  const flush = () => { if (list.length) { html += `<ul>${list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`; list = []; } };
+  for (const t of lines) {
+    if (t.startsWith("- ")) { list.push(t.slice(2)); continue; }
+    flush();
+    html += /:$/.test(t) && t.length < 60 ? `<h2 class="pp-sub">${esc(t.replace(/\s*:$/, ""))}</h2>` : `<p>${esc(t)}</p>`;
+  }
+  flush();
+  return html;
 }
 
 const template = fs.readFileSync(path.join(ROOT, "boutique.html"), "utf8");
@@ -79,7 +93,7 @@ function page(p){
         "@type": "Product",
         "name": nice(p.name),
         "image": images.map(i => BASE + i),
-        "description": paragraphs.join(" "),
+        "description": paragraphs.map(t => t.replace(/^- /, "")).join(" "),
         "sku": slug(p),
         "category": CAT[p.category].label,
         "brand": { "@type": "Brand", "name": "ELEMENT by Lilly" },
@@ -145,7 +159,7 @@ function page(p){
         <span class="product-cat" data-i18n="cat.${p.category}">${CAT[p.category].label}</span>
         <h1 class="pp-title">${esc(nice(p.name))}</h1>
         <div class="pp-price">${price(p.price)}${p.status ? ` <span class="product-badge badge-${p.status}" data-i18n="status.${p.status}">${STATUS[p.status]}</span>` : ""}</div>
-        <div class="pp-desc">${paragraphs.map(t => `<p>${esc(t)}</p>`).join("")}</div>
+        <div class="pp-desc">${richText(paragraphs)}</div>
         <ul class="pp-facts">
           <li><span class="ms" aria-hidden="true">back_hand</span>Pièce faite main par Émilie</li>
           <li><span class="ms" aria-hidden="true">eco</span>Atelier à Saint-Georges-sur-Eure (28), près de Chartres</li>
@@ -184,7 +198,7 @@ for (const p of PRODUCTS) fs.writeFileSync(path.join(ROOT, url(p)), page(p));
 
 // Plan du site, avec les images de chaque fiche pour Google Images
 const pages = [
-  ["", "weekly", "1.0"], ["boutique.html", "weekly", "0.9"], ["histoire.html", "monthly", "0.8"], ["contact.html", "monthly", "0.6"],
+  ["", "weekly", "1.0"], ["boutique.html", "weekly", "0.9"], ["histoire.html", "monthly", "0.8"], ["galerie.html", "monthly", "0.8"], ["contact.html", "monthly", "0.6"],
 ];
 const urlTag = (loc, freq, prio, images = []) => `  <url>
     <loc>${BASE + loc}</loc>

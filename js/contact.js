@@ -22,6 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (summary && messageField) {
     messageField.value = (t("selection.title") + " :\n" + summary + "\n\n");
   }
+  // Depuis la galerie : l'oeuvre qui interesse le visiteur
+  const artwork = new URLSearchParams(window.location.search).get("oeuvre");
+  if (artwork && messageField && !messageField.value) {
+    messageField.value = t("contact.artwork").replace("{o}", artwork) + "\n\n";
+  }
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();

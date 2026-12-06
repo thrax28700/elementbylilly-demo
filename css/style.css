@@ -1,7 +1,7 @@
 /* ELEMENT by Lilly — identite zen / nature (terre, eau, vegetal) */
 
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Parisienne&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,300,0..1,0&icon_names=air,arrow_forward,auto_awesome,back_hand,chat_bubble,check_circle,close,credit_card,diamond,eco,expand_more,landscape,local_fire_department,local_shipping,lock,package_2,play_arrow,shopping_bag,storefront,straighten,undo,visibility,water_drop&display=block');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,300,0..1,0&icon_names=air,arrow_forward,auto_awesome,back_hand,chat_bubble,check_circle,close,credit_card,diamond,eco,expand_more,landscape,local_fire_department,local_shipping,lock,package_2,photo_library,play_arrow,shopping_bag,storefront,straighten,undo,visibility,water_drop&display=block');
 
 :root{
   /* Palette ELEMENT by Lilly : coquillage (fond), bleu brume marine (principale),
@@ -765,6 +765,10 @@ img, svg{
 .pp-thumb:focus-visible{ outline:2px solid var(--terre); outline-offset:2px; }
 .pp-desc p{ font-size:1.05rem; }
 .pp-desc p:last-child{ margin-bottom:0; }
+.pp-desc .pp-sub{ font-family:var(--font-sans); font-size:.8rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--terre); margin:22px 0 8px; }
+.pp-desc ul{ margin:0 0 14px; padding-left:1.1em; }
+.pp-desc li{ margin:4px 0; line-height:1.6; }
+.pp-desc li::marker{ color:var(--terracotta); }
 @media (max-width: 560px){ .pp-thumbs{ grid-template-columns:repeat(3, 1fr); } }
 
 /* ---------- Boutique : parties bien separees ---------- */
@@ -777,6 +781,7 @@ img, svg{
 .shop-section-count{ display:block; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--terre); margin-bottom:10px; }
 .shop-section-dot{ width:12px; height:12px; border-radius:50%; flex-shrink:0; }
 .shop-dot-decorations-a-poser{ background:var(--el-terre); }
+.shop-dot-decorations-murales{ background:var(--bois); }
 .shop-dot-illustrations{ background:var(--el-ether); }
 .shop-dot-bijoux{ background:var(--el-eau); }
 @media (max-width: 980px){
@@ -1171,3 +1176,48 @@ p{ line-height:1.8; }
 }
 @keyframes logoShine{ 0%{ background-position:150% 0; } 45%,100%{ background-position:-50% 0; } }
 @media (prefers-reduced-motion: reduce){ .ehero-shine{ animation:none; opacity:0; } }
+
+/* ==========================================================================
+   Galerie des creations (galerie.html, generee par outils/generer-galerie.js)
+   ========================================================================== */
+.gal-hero{ padding:72px 0 40px; text-align:center; }
+.gal-hero h1{ margin:10px 0 16px; }
+.gal-hero .lead{ max-width:640px; margin:0 auto; color:var(--text-soft); }
+.gal-jump{ display:flex; justify-content:center; gap:12px; margin-top:28px; flex-wrap:wrap; }
+.gal-jump a{ padding:8px 20px; border:1px solid var(--line); border-radius:999px; background:var(--bg-card); color:var(--text); text-decoration:none; font-size:.92rem; transition:border-color .3s, color .3s; }
+.gal-jump a:hover{ border-color:var(--terracotta); color:var(--terre); }
+.gal-section{ padding:40px 0 72px; scroll-margin-top:90px; }
+.gal-section:nth-of-type(even){ background:var(--bg-alt); }
+.gal-head{ max-width:680px; margin:0 0 40px; }
+.gal-head p{ color:var(--text-soft); margin:0; }
+.gal-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:40px 32px; align-items:start; }
+.gal-work{ background:var(--bg-card); border-radius:14px; overflow:hidden; box-shadow:0 10px 30px rgba(78,86,82,.07); display:flex; flex-direction:column; }
+.gal-media{ position:relative; display:block; width:100%; padding:0; border:0; background:var(--bg-alt); cursor:zoom-in; aspect-ratio:4/5; overflow:hidden; }
+.gal-media img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s ease; }
+.gal-media:hover img{ transform:scale(1.03); }
+.gal-count{ position:absolute; right:12px; bottom:12px; display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:999px; background:rgba(245,240,232,.92); color:var(--text); font-size:.8rem; }
+.gal-count .ms{ font-size:16px; }
+.gal-thumbs{ display:flex; gap:8px; padding:12px 16px 0; overflow-x:auto; }
+.gal-thumb{ flex:0 0 54px; height:54px; padding:0; border:2px solid transparent; border-radius:8px; overflow:hidden; cursor:pointer; background:none; opacity:.7; transition:opacity .3s, border-color .3s; }
+.gal-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+.gal-thumb:hover, .gal-thumb.is-active{ opacity:1; border-color:var(--terracotta); }
+.gal-body{ padding:18px 22px 24px; display:flex; flex-direction:column; flex:1; }
+.gal-body h3{ margin:0 0 10px; font-size:1.3rem; }
+.gal-body p{ font-size:.96rem; line-height:1.7; margin:0 0 10px; }
+.gal-details{ list-style:none; padding:0; margin:6px 0 16px; display:flex; flex-wrap:wrap; gap:6px; }
+.gal-details li{ font-size:.8rem; padding:4px 10px; border-radius:999px; background:var(--bg); color:var(--text-soft); }
+.gal-ask{ margin-top:auto; color:var(--terre); font-weight:500; text-decoration:none; font-size:.94rem; }
+.gal-ask:hover{ text-decoration:underline; }
+.gal-lightbox{ border:0; padding:0; background:transparent; max-width:96vw; max-height:96vh; overflow:visible; }
+.gal-lightbox::backdrop{ background:rgba(30,34,32,.88); }
+.gal-lightbox img{ display:block; max-width:92vw; max-height:90vh; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,.4); }
+.gal-close, .gal-nav{ position:fixed; border:0; background:rgba(245,240,232,.92); color:var(--text); width:46px; height:46px; border-radius:50%; font-size:1.6rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.gal-close{ top:18px; right:18px; }
+.gal-nav{ top:50%; transform:translateY(-50%); }
+.gal-prev{ left:18px; }
+.gal-next{ right:18px; }
+.gal-lightbox.is-single .gal-nav{ display:none; }
+@media (max-width:640px){
+  .gal-grid{ grid-template-columns:1fr; }
+  .gal-hero{ padding:48px 0 24px; }
+}
