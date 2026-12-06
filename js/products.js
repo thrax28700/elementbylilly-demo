@@ -409,7 +409,7 @@ const PRODUCTS = [
     "id": "mandala-ocean-de-perles",
     "category": "illustrations",
     "serie": "dessins",
-    "name": "Mandala \"Océan de perles\"",
+    "name": "Mandala « Océan de perles »",
     "price": 210,
     "image": "assets/img/products/mandala-ocean-de-perles-1.jpg",
     "gallery": [
@@ -433,7 +433,7 @@ const PRODUCTS = [
     "id": "mandala-rose-des-vents",
     "category": "illustrations",
     "serie": "dessins",
-    "name": "Mandala \"Rose des vents\"",
+    "name": "Mandala « Rose des vents »",
     "price": 210,
     "image": "assets/img/products/mandala-rose-des-vents-1.jpg",
     "gallery": [
@@ -554,7 +554,7 @@ const PRODUCTS = [
     "id": "mandala-jardin-d-ete",
     "category": "illustrations",
     "serie": "dessins",
-    "name": "Mandala \"Jardin d'été\"",
+    "name": "Mandala « Jardin d'été »",
     "price": 210,
     "image": "assets/img/products/mandala-jardin-d-ete-1.jpg",
     "gallery": [
@@ -690,7 +690,7 @@ const PRODUCTS = [
     "id": "france",
     "category": "illustrations",
     "serie": "dessins",
-    "name": "Carte \"France\"",
+    "name": "Carte « France »",
     "price": 210,
     "image": "assets/img/products/france-1.jpg",
     "gallery": [
@@ -772,7 +772,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-creole-bohemian-1",
     "category": "bijoux",
-    "name": "Boucles d'oreilles créole \"Bohémian\"",
+    "name": "Boucles d'oreilles créole « Bohémian »",
     "price": 15,
     "image": "assets/img/products/boucles-d-oreilles-creole-bohemian-1.jpg",
     "gallery": [
@@ -859,7 +859,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-egyptian",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Egyptian\"",
+    "name": "Boucles d'oreilles « Egyptian »",
     "price": 20,
     "image": "assets/img/products/boucles-d-oreilles-egyptian-1.jpg",
     "gallery": [
@@ -889,7 +889,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-egyptian-bleu",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Egyptian bleu\"",
+    "name": "Boucles d'oreilles « Egyptian bleu »",
     "price": 20,
     "image": "assets/img/products/boucles-d-oreilles-egyptian-bleu-1.jpg",
     "gallery": [
@@ -919,7 +919,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-elegance-1",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Élégance\"",
+    "name": "Boucles d'oreilles « Élégance »",
     "price": 28,
     "image": "assets/img/products/boucles-d-oreilles-elegance-1.jpg",
     "gallery": [
@@ -1009,7 +1009,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-ocean-d-or-1",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Océan d'or\"",
+    "name": "Boucles d'oreilles « Océan d'or »",
     "price": 30,
     "image": "assets/img/products/boucles-d-oreilles-ocean-d-or-1.jpg",
     "gallery": [
@@ -1101,7 +1101,7 @@ const PRODUCTS = [
     "id": "boucles-d-oreilles-rosee-du-matin-1",
     "status": "vendu",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Rosée du matin\"",
+    "name": "Boucles d'oreilles « Rosée du matin »",
     "price": 15,
     "image": "assets/img/products/boucles-d-oreilles-rosee-du-matin-1.jpg",
     "gallery": [
@@ -1132,7 +1132,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-serenite",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Sérénité\"",
+    "name": "Boucles d'oreilles « Sérénité »",
     "price": 30,
     "image": "assets/img/products/boucles-d-oreilles-serenite-1.jpg",
     "gallery": [
@@ -1164,7 +1164,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-terre-de-lune-1",
     "category": "bijoux",
-    "name": "Boucles d’oreilles \"Terre de lune\"",
+    "name": "Boucles d’oreilles « Terre de lune »",
     "price": 30,
     "image": "assets/img/products/boucles-d-oreilles-terre-de-lune-1.jpg",
     "gallery": [
@@ -1225,7 +1225,7 @@ const PRODUCTS = [
   {
     "id": "boucles-d-oreilles-triangle-bleu",
     "category": "bijoux",
-    "name": "Boucles d'oreilles \"Triangle bleu\"",
+    "name": "Boucles d'oreilles « Triangle bleu »",
     "price": 28,
     "image": "assets/img/products/boucles-d-oreilles-triangle-bleu-1.jpg",
     "gallery": [
