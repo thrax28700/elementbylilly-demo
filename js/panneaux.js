@@ -6,7 +6,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!root) return;
 
   const DEFAULTS = ["bleu", "sable", "bleu-ciel", "vert", "rouge", "jaune"];
-  const state = { planks: [{ text: "", color: DEFAULTS[0] }], logo: false, logoText: "" };
+  const state = { planks: [{ text: "", color: DEFAULTS[0], dir: "right" }], logo: false, logoText: "" };
+  // Par defaut les fleches alternent, comme sur un vrai poteau ; le client peut changer chaque planche
+  const nextDir = (i) => (i % 2 ? "left" : "right");
 
   const colorDots = (i, current) => Object.entries(PANNEAU_COLORS).map(([key, hex]) => `
       <label class="pan-dot" title="${t("col." + key)}">
@@ -26,6 +28,12 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="pan-field">
           <span>${t("pan.color")} : <strong data-color-name>${t("col." + pl.color)}</strong></span>
           <div class="pan-colors" role="radiogroup" aria-label="${t("pan.color")}">${colorDots(i, pl.color)}
+          </div>
+        </div>
+        <div class="pan-field">
+          <span>${t("pan.dir")}</span>
+          <div class="pan-dirs" role="radiogroup" aria-label="${t("pan.dir")}">${["left", "right"].map(d => `
+            <label class="pan-dir"><input type="radio" name="pan-dir-${i}" value="${d}"${d === pl.dir ? " checked" : ""}><span>${d === "left" ? "← " + t("pan.dir.left") : t("pan.dir.right") + " →"}</span></label>`).join("")}
           </div>
         </div>
       </fieldset>`;
@@ -68,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
     state.planks.forEach((pl, i) => {
       const hex = PANNEAU_COLORS[pl.color];
       const board = document.createElement("div");
-      board.className = "pan-board " + (i % 2 ? "to-left" : "to-right");
+      board.className = "pan-board " + (pl.dir === "left" ? "to-left" : "to-right");
       board.style.background = hex;
       board.style.color = inkOn(hex);
       board.textContent = pl.text || t("pan.plank").replace("{n}", i + 1);
@@ -81,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
     root.querySelectorAll("[data-step]").forEach(btn => btn.addEventListener("click", () => {
       const step = Number(btn.getAttribute("data-step"));
       if (step > 0 && state.planks.length < PANNEAU.max) {
-        state.planks.push({ text: "", color: DEFAULTS[state.planks.length % DEFAULTS.length] });
+        state.planks.push({ text: "", color: DEFAULTS[state.planks.length % DEFAULTS.length], dir: nextDir(state.planks.length) });
       } else if (step < 0 && state.planks.length > 1) {
         state.planks.pop();
       }
@@ -95,7 +103,11 @@ document.addEventListener("DOMContentLoaded", () => {
         root.querySelector("[data-pan-msg]").textContent = "";
         drawBoards();
       });
-      field.querySelectorAll('input[type="radio"]').forEach(radio => radio.addEventListener("change", () => {
+      field.querySelectorAll(`input[name="pan-dir-${i}"]`).forEach(radio => radio.addEventListener("change", () => {
+        state.planks[i].dir = radio.value;
+        drawBoards();
+      }));
+      field.querySelectorAll(`input[name="pan-color-${i}"]`).forEach(radio => radio.addEventListener("change", () => {
         state.planks[i].color = radio.value;
         field.querySelector("[data-color-name]").textContent = t("col." + radio.value);
         drawBoards();
@@ -121,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
       addCustomToSelection({
         uid: "pan-" + Date.now(),
         type: "panneau",
-        planks: state.planks.map(pl => ({ text: pl.text.trim(), color: pl.color })),
+        planks: state.planks.map(pl => ({ text: pl.text.trim(), color: pl.color, dir: pl.dir })),
         logo: state.logo ? state.logoText.trim() : ""
       });
       msg.textContent = t("pan.added");

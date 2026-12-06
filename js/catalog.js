@@ -38,7 +38,7 @@ function inkOn(hex){
   const lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
   return lum > 0.6 ? "#2b2b2b" : "#ffffff";
 }
-// Un panneau compose est garde dans le panier sous la forme { uid, type, planks:[{text,color}], logo }
+// Un panneau compose est garde dans le panier sous la forme { uid, type, planks:[{text,color,dir}], logo }
 function customItem(e){
   const base = e && typeof e === "object" && PRODUCTS.find(p => p.custom === e.type);
   if (!base || !Array.isArray(e.planks) || !e.planks.length || e.planks.length > PANNEAU.max) return null;
@@ -47,7 +47,7 @@ function customItem(e){
     id: e.uid, uid: e.uid, category: base.category, page: productUrl(base), image: base.image,
     name: n > 1 ? t("pan.name").replace("{n}", n) : t("pan.name1"),
     price: panneauPrice(n),
-    details: e.planks.map(pl => `${pl.text} · ${t("col." + pl.color)}`).concat(e.logo ? [t("pan.logo.short") + " : " + e.logo] : [])
+    details: e.planks.map(pl => `${pl.text} · ${t("col." + pl.color)}${pl.dir ? " · " + (pl.dir === "left" ? "← " + t("pan.dir.left") : t("pan.dir.right") + " →") : ""}`).concat(e.logo ? [t("pan.logo.short") + " : " + e.logo] : [])
   };
 }
 

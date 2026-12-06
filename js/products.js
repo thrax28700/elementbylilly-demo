@@ -280,7 +280,7 @@ const PRODUCTS = [
       "Pour le jardin, la terrasse, l'entrée ou la maison de vacances : « Océan », « Plage », « Potager », « Ker Breizh », le prénom des enfants ou le nom de la maison… tout est possible.",
       "Composez votre panneau :",
       "- De 1 à 6 planches",
-      "- Un texte et une couleur pour chaque planche",
+      "- Un texte, une couleur et le sens de la flèche pour chaque planche",
       "- Un logo ou un dessin en option, offert",
       "Tarif dégressif :",
       "- 1re planche : 40 €",

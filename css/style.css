@@ -1255,6 +1255,12 @@ p{ line-height:1.8; }
 .pan-dot input:checked + span{ box-shadow:0 0 0 2px var(--bg-card), 0 0 0 4px var(--terre); transform:scale(1.06); }
 .pan-dot input:focus-visible + span{ outline:2px solid var(--terre); outline-offset:4px; }
 
+.pan-dirs{ display:flex; gap:8px; flex-wrap:wrap; }
+.pan-dir{ position:relative; cursor:pointer; }
+.pan-dir input{ position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+.pan-dir span{ display:inline-block; padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:var(--bg); font-size:.88rem; transition:border-color .2s, background .2s, color .2s; }
+.pan-dir input:checked + span{ border-color:var(--terre); background:var(--terre); color:#fff; }
+.pan-dir input:focus-visible + span{ outline:2px solid var(--terre); outline-offset:3px; }
 .pan-logo-toggle{ display:flex; align-items:center; gap:10px; cursor:pointer; }
 .pan-logo-toggle input{ width:18px; height:18px; accent-color:var(--terre); }
 .pan-logo-text{ resize:vertical; margin-top:-8px; }
