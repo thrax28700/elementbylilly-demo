@@ -781,7 +781,6 @@ img, svg{
 .shop-section-count{ display:block; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--terre); margin-bottom:10px; }
 .shop-section-dot{ width:12px; height:12px; border-radius:50%; flex-shrink:0; }
 .shop-dot-decorations-a-poser{ background:var(--el-terre); }
-.shop-dot-decorations-murales{ background:var(--bois); }
 .shop-dot-panneaux{ background:var(--el-eau); }
 .shop-dot-enfant{ background:var(--el-air); }
 .shop-dot-illustrations{ background:var(--el-ether); }
@@ -952,7 +951,8 @@ p{ line-height:1.8; }
   mask-image:linear-gradient(180deg, #000 0%, transparent 100%);
 }
 #decorations-a-poser::before{ background-image:url('../assets/img/elements/terre.jpg'); }
-#illustrations::before{ background-image:url('../assets/img/elements/ether.jpg?v=2'); }
+#panneaux::before{ background-image:url('../assets/img/elements/air.jpg'); }
+#enfant::before{ background-image:url('../assets/img/elements/ether.jpg?v=2'); }
 #bijoux::before{ background-image:url('../assets/img/elements/eau.jpg'); }
 .shop-section-head{ padding:0 24px; }
 
@@ -1283,3 +1283,56 @@ p{ line-height:1.8; }
 .frame-option small{ color:var(--text-soft); }
 .gal-price{ margin:4px 0 10px; font-size:1.05rem; color:var(--terre); }
 .gal-price .product-badge{ margin-left:8px; }
+
+/* ---------- Boutique : parties Panneaux et Enfant presentees en grand ---------- */
+.shop-feature{ display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:center; padding:0 24px 8px; }
+.feature-media{ display:grid; grid-template-columns:1.25fr 1fr; gap:16px; align-items:start; }
+.feature-img{ display:block; overflow:hidden; border-radius:var(--radius-md); box-shadow:var(--shadow); }
+.feature-img img{ display:block; width:100%; aspect-ratio:4/5; object-fit:cover; transition:transform .8s ease; }
+.feature-img:hover img{ transform:scale(1.04); }
+.feature-img-1{ margin-top:64px; }
+.feature-img-2{ grid-column:2; margin-top:-48px; }
+.feature-body{ padding:36px 38px; border-radius:var(--radius-lg); background:rgba(255,255,255,.78); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); box-shadow:var(--shadow-soft); }
+.feature-price{ display:inline-block; padding:5px 14px; border-radius:999px; background:var(--bg-alt); color:var(--terre); font-size:.85rem; letter-spacing:.04em; }
+.feature-body h3{ font-family:var(--font-serif); font-size:clamp(1.6rem, 2.6vw, 2.2rem); margin:16px 0 10px; }
+.feature-body > p{ margin:0 0 20px; color:var(--text-soft); }
+.feature-points{ list-style:none; padding:0; margin:0 0 24px; display:flex; flex-direction:column; gap:10px; }
+.feature-points li{ display:flex; gap:10px; align-items:flex-start; font-size:.95rem; }
+.feature-points .ms{ color:var(--terre); font-size:20px; flex-shrink:0; }
+.feature-ladder{ margin:0 0 26px; }
+.feature-ladder-label{ display:block; margin-bottom:10px; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--terre); }
+.feature-ladder ol{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; }
+.feature-ladder li{ display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 4px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--bg-card); text-align:center; }
+.feature-ladder small{ font-size:.7rem; color:var(--text-soft); white-space:nowrap; }
+.feature-ladder strong{ font-size:.88rem; font-weight:500; }
+.feature-actions{ display:flex; flex-wrap:wrap; gap:12px; }
+@media (max-width: 980px){
+  .shop-feature{ grid-template-columns:1fr; gap:32px; padding:0 8px; }
+  .feature-body{ padding:26px 22px; }
+  .feature-ladder ol{ grid-template-columns:repeat(3, 1fr); }
+}
+@media (max-width: 560px){
+  .feature-img-1{ margin-top:36px; }
+  .feature-actions .btn{ width:100%; justify-content:center; }
+}
+
+/* ---------- Menu : « Galerie » mis en avant pour attirer l'oeil ---------- */
+.main-nav a[data-highlight]{
+  display:inline-flex; align-items:center; gap:7px; padding:8px 18px 8px 15px; border-radius:999px;
+  background:linear-gradient(135deg, #C9957D 0%, #8E5A48 100%); color:#fff; font-weight:500; letter-spacing:.05em;
+  box-shadow:0 6px 16px rgba(142,90,72,.28); overflow:hidden; isolation:isolate;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.main-nav a[data-highlight]::before{ content:"✦"; font-size:.78em; color:#F6E3C8; }
+/* Un reflet passe doucement sur le bouton, toutes les quelques secondes */
+.main-nav a[data-highlight]::after{
+  top:0; bottom:0; left:-60%; right:auto; width:45%; height:auto; z-index:-1;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent);
+  transform:skewX(-20deg); animation:gal-shine 5s ease-in-out 1.5s infinite;
+}
+.main-nav a[data-highlight]:hover{ transform:translateY(-2px); box-shadow:0 10px 22px rgba(142,90,72,.34); }
+.main-nav a[data-highlight].active{ box-shadow:0 0 0 2px var(--bg), 0 0 0 3.5px var(--terre), 0 6px 16px rgba(142,90,72,.28); }
+@keyframes gal-shine{ 0%, 70%{ left:-60%; } 100%{ left:130%; } }
+.mobile-nav a[data-highlight]{ color:var(--terre); }
+.mobile-nav a[data-highlight]::before{ content:"✦ "; font-size:.7em; vertical-align:.2em; color:var(--terracotta); }
+@media (prefers-reduced-motion: reduce){ .main-nav a[data-highlight]::after{ animation:none; display:none; } }

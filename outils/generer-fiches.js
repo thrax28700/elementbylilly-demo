@@ -16,7 +16,6 @@ const { PRODUCTS } = new Function(catalog + "; return { PRODUCTS };")();
 const CAT = {
   "bijoux": { label: "Bijoux", alt: "boucles d'oreilles faites main en argile" },
   "decorations-a-poser": { label: "Décorations à poser", alt: "décoration faite main" },
-  "decorations-murales": { label: "Décorations murales", alt: "décoration murale faite main" },
   "panneaux": { label: "Panneaux personnalisés", alt: "flèches en bois peintes à la main" },
   "enfant": { label: "Enfant", alt: "pièce en bois faite main pour enfant" },
   "illustrations": { label: "Illustrations", alt: "dessin original encadré d'Émilie" },

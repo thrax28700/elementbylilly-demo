@@ -67,7 +67,6 @@ function customItem(e){
 function productAlt(p){
   if (p.category === "bijoux") return p.name + ", boucles d'oreilles faites main en argile";
   if (p.category === "illustrations") return p.name + ", dessin original encadré d'Émilie";
-  if (p.category === "decorations-murales") return p.name + ", décoration murale faite main";
   if (p.category === "panneaux") return p.name + ", flèches en bois peintes à la main";
   if (p.category === "enfant") return p.name + ", pièce en bois faite main pour enfant";
   return p.name + ", décoration faite main";
@@ -494,6 +493,41 @@ function injectProductListSchema(){
   document.head.appendChild(script);
 }
 
+/* ---------- Boutique : parties presentees en grand (photos, points cles, actions) ---------- */
+const FEATURES = {
+  panneaux: { points: 4, ladder: true, actions: [{ key: "feature.panneaux.cta", primary: true }] },
+  enfant: { points: 4, actions: [{ key: "feature.enfant.cta", primary: true }, { key: "feature.enfant.cta2", href: "contact.html" }] },
+};
+function featureHTML(cat, items){
+  const f = FEATURES[cat];
+  const main = items[0];
+  const photos = items.flatMap(p => (p.gallery || [p.image]).map(src => ({ src, p }))).slice(0, 3);
+  const points = Array.from({ length: f.points }, (_, i) => `
+        <li><span class="ms" aria-hidden="true">check_circle</span><span>${t(`feature.${cat}.${i + 1}`)}</span></li>`).join("");
+  const ladder = f.ladder ? `
+      <div class="feature-ladder">
+        <span class="feature-ladder-label">${t("feature.ladder")}</span>
+        <ol>${Array.from({ length: PANNEAU.max }, (_, i) => `
+          <li><small>${i ? t("feature.planks").replace("{n}", i + 1) : t("feature.plank1")}</small><strong>${formatPrice(panneauPrice(i + 1))}</strong></li>`).join("")}
+        </ol>
+      </div>` : "";
+  const actions = f.actions.map(a => `<a class="btn ${a.primary ? "btn-primary" : "btn-outline"}" href="${a.href || productUrl(main)}">${t(a.key)}</a>`).join("");
+  return `
+      <div class="shop-feature">
+        <div class="feature-media">${photos.map((ph, i) => `
+          <a class="feature-img feature-img-${i}" href="${productUrl(ph.p)}"><img src="${ph.src}" alt="${productAlt(ph.p)}" loading="lazy"></a>`).join("")}
+        </div>
+        <div class="feature-body">
+          <span class="feature-price">${priceText(main)}</span>
+          <h3>${t(`feature.${cat}.title`)}</h3>
+          <p>${t(`feature.${cat}.text`)}</p>
+          <ul class="feature-points">${points}
+          </ul>${ladder}
+          <div class="feature-actions">${actions}</div>
+        </div>
+      </div>`;
+}
+
 /* ---------- Page boutique ---------- */
 function renderBoutique(){
   const grid = document.querySelector("[data-boutique-grid]");
@@ -501,6 +535,7 @@ function renderBoutique(){
   injectProductListSchema();
   const params = new URLSearchParams(window.location.search);
   if (params.get("cat") === "illustrations") { window.location.replace("galerie.html"); return; }
+  if (params.get("cat") === "decorations-murales") params.set("cat", "decorations-a-poser");
   let activeCat = params.get("cat") || "all";
   let activeEl = ELEMENT_ORDER.includes(params.get("el")) ? params.get("el") : null;
 
@@ -520,6 +555,7 @@ function renderBoutique(){
   }
 
   // Une section par categorie, chacune avec son titre, son texte et sa propre grille
+  // (les parties Panneaux et Enfant, avec peu de pieces, sont presentees en grand : voir featureHTML)
   function draw(){
     const cats = activeCat === "all" ? CATEGORY_ORDER : [activeCat];
     const sections = cats.map(cat => {
@@ -529,12 +565,12 @@ function renderBoutique(){
         <section class="shop-section" id="${cat}">
           <header class="shop-section-head">
             <div>
-              <span class="shop-section-count">${t('craft.count').replace('{n}', items.length)}</span>
+              ${FEATURES[cat] ? "" : `<span class="shop-section-count">${t('craft.count').replace('{n}', items.length)}</span>`}
               <h2><span class="shop-section-dot shop-dot-${cat}"></span>${t('cat.' + cat)}</h2>
             </div>
             <p>${t('shop.intro.' + cat)}</p>
           </header>
-          <div class="product-grid">${items.map(productCardHTML).join("")}</div>
+          ${FEATURES[cat] ? featureHTML(cat, items) : `<div class="product-grid">${items.map(productCardHTML).join("")}</div>`}
         </section>`;
     }).join("");
     grid.innerHTML = sections || `<p class="text-center">${t('boutique.empty')}</p>`;

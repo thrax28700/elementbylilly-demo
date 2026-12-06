@@ -234,7 +234,7 @@ const PRODUCTS = [
   },
   {
     "id": "hotel-en-bois",
-    "category": "decorations-murales",
+    "category": "decorations-a-poser",
     "name": "Hôtel en bois",
     "price": 75,
     "image": "assets/img/products/hotel-en-bois-1.jpg",
@@ -900,7 +900,7 @@ const PRODUCTS = [
 ];
 
 // Les illustrations ne sont pas dans la boutique : elles sont presentees (et commandees) depuis la galerie
-const CATEGORY_ORDER = ["decorations-a-poser", "decorations-murales", "panneaux", "enfant", "bijoux"];
+const CATEGORY_ORDER = ["decorations-a-poser", "panneaux", "enfant", "bijoux"];
 
 // Les cinq elements de la marque — chaque creation est rattachee a ceux qui l'ont inspiree
 const ELEMENT_ORDER = ["eau", "terre", "feu", "air", "ether"];
