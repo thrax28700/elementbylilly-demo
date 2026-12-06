@@ -29,7 +29,11 @@ const price = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currenc
 const STATUS = { vendu: "Vendu", reserve: "Réservé" };
 // Prix affiche : « Prix sur demande », « À partir de 40 € » (piece a personnaliser) ou le prix
 const priceHTML = (p) => p.price == null ? `<span data-i18n="price.ask">Prix sur demande</span>`
-  : p.custom ? `À partir de ${price(p.price)}` : price(p.price);
+  : p.custom || isArt(p) ? `À partir de ${price(p.price)}` : price(p.price);
+// Illustrations : encadrement au choix, presentees dans la galerie plutot que dans la boutique
+const FRAMES = [["sans", "Sans cadre", 0], ["bois", "Cadre bois", 5], ["alu", "Cadre aluminium", 15]];
+const isArt = (p) => p.category === "illustrations";
+const catHref = (p) => isArt(p) ? "galerie.html" : "boutique.html?cat=" + p.category;
 const AVAILABILITY = { vendu: "https://schema.org/SoldOut", reserve: "https://schema.org/LimitedAvailability" };
 const quoted = (name) => (name.match(/"([^"]+)"/) || [])[1];
 // Guillemets francais pour l'affichage : Boucles d'oreilles « Bleu de glace »
@@ -124,7 +128,7 @@ function page(p){
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Accueil", "item": BASE },
-          { "@type": "ListItem", "position": 2, "name": CAT[p.category].label, "item": BASE + "boutique.html?cat=" + p.category },
+          { "@type": "ListItem", "position": 2, "name": CAT[p.category].label, "item": BASE + catHref(p) },
           { "@type": "ListItem", "position": 3, "name": nice(p.name), "item": pageUrl }
         ]
       }
@@ -149,7 +153,13 @@ function page(p){
 
   const share = "https://www.pinterest.com/pin/create/button/?url=" + encodeURIComponent(pageUrl)
     + "&media=" + encodeURIComponent(BASE + p.image) + "&description=" + encodeURIComponent(nice(p.name) + " — ELEMENT by Lilly");
-  const actions = p.custom ? `
+  const actions = isArt(p) && !p.status ? `
+          <fieldset class="frame-choice" data-frame-choice data-product="${p.id}">
+            <legend data-i18n="frame.title">Encadrement</legend>${FRAMES.map(([key, label, extra], i) => `
+            <label class="frame-option"><input type="radio" name="frame" value="${key}"${i ? "" : " checked"}><span data-i18n="frame.${key}">${label}</span><small>${extra ? "+" + price(extra) : price(p.price)}</small></label>`).join("")}
+          </fieldset>
+          <button class="btn btn-primary" type="button" data-frame-add><span data-add-label>Ajouter au panier</span></button>
+          <button class="btn btn-outline" type="button" data-frame-buy>Acheter maintenant</button>` : p.custom ? `
           <div class="pan-config" data-panneau-config data-product="${p.id}"></div>` : p.price == null ? `
           <a class="btn btn-primary" href="contact.html?prix=${encodeURIComponent(nice(p.name))}" data-i18n="product.askprice">Demander le prix</a>` : p.status ? `
           <button class="btn btn-primary" type="button" data-page-add data-add-id="${p.id}" disabled><span data-add-label>${STATUS[p.status]}</span></button>
@@ -160,7 +170,7 @@ function page(p){
   <div class="container">
     <nav class="breadcrumb" aria-label="Fil d'Ariane">
       <a href="index.html" data-i18n="nav.home">Accueil</a><span aria-hidden="true">/</span>
-      <a href="boutique.html?cat=${p.category}" data-i18n="cat.${p.category}">${CAT[p.category].label}</a><span aria-hidden="true">/</span>
+      <a href="${catHref(p)}" data-i18n="cat.${p.category}">${CAT[p.category].label}</a><span aria-hidden="true">/</span>
       <span aria-current="page">${esc(nice(p.name))}</span>
     </nav>
     <article class="pp-grid">
@@ -173,12 +183,13 @@ function page(p){
       <div class="pp-body">
         <span class="product-cat" data-i18n="cat.${p.category}">${CAT[p.category].label}</span>
         <h1 class="pp-title">${esc(nice(p.name))}</h1>
-        <div class="pp-price">${priceHTML(p)}${p.status ? ` <span class="product-badge badge-${p.status}" data-i18n="status.${p.status}">${STATUS[p.status]}</span>` : ""}</div>
+        <div class="pp-price"><span data-pp-price>${isArt(p) ? price(p.price) : priceHTML(p)}</span>${p.status ? ` <span class="product-badge badge-${p.status}" data-i18n="status.${p.status}">${STATUS[p.status]}</span>` : ""}</div>
         <div class="pp-desc">${richText(paragraphs)}</div>
         <ul class="pp-facts">
           <li><span class="ms" aria-hidden="true">back_hand</span>Pièce faite main par Émilie</li>
           <li><span class="ms" aria-hidden="true">eco</span>Atelier à Saint-Georges-sur-Eure (28), près de Chartres</li>
-          <li><span class="ms" aria-hidden="true">straighten</span>Dimensions : ${p.dimensions ? esc(p.dimensions) : "précisées sur demande"}</li>
+${isArt(p) ? `          <li><span class="ms" aria-hidden="true">verified</span><span data-i18n="cert.text">Œuvre numérotée, signée et certifiée pièce unique par la créatrice : le certificat d'authenticité est remis avec l'œuvre.</span></li>
+` : ""}          <li><span class="ms" aria-hidden="true">straighten</span>Dimensions : ${p.dimensions ? esc(p.dimensions) : "précisées sur demande"}</li>
         </ul>
         <div class="pp-actions">${actions}
         </div>

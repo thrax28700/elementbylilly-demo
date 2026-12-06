@@ -13,9 +13,13 @@ function productUrl(p){ return p.page || ("creations/" + p.id.replace(/-1$/, "")
 // Prix affiche : « Prix sur demande », « A partir de 40 € » (piece a personnaliser) ou le prix
 function priceText(p){
   if (p.price == null) return t("price.ask");
-  if (p.custom) return t("price.from").replace("{p}", formatPrice(p.price));
+  if (p.custom || hasFrames(p)) return t("price.from").replace("{p}", formatPrice(p.price));
   return formatPrice(p.price);
 }
+
+/* ---------- Illustrations : encadrement au choix ---------- */
+const FRAMES = { sans: 0, bois: 5, alu: 15 };
+function hasFrames(p){ return !!p && p.category === "illustrations"; }
 
 /* ---------- Panneaux personnalises ---------- */
 // 1re planche 40 €, chaque planche ajoutee coute 2 € de moins que la precedente (38, 36...), 6 planches au plus.
@@ -38,8 +42,16 @@ function inkOn(hex){
   const lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
   return lum > 0.6 ? "#2b2b2b" : "#ffffff";
 }
-// Un panneau compose est garde dans le panier sous la forme { uid, type, planks:[{text,color,dir}], logo }
+// Articles avec options gardes dans le panier :
+//   illustration encadree : { uid, type:"oeuvre", id, frame }
+//   panneau compose       : { uid, type:"panneau", planks:[{text,color,dir}], logo }
 function customItem(e){
+  if (e && e.type === "oeuvre") {
+    const art = PRODUCTS.find(p => p.id === e.id);
+    if (!isAvailable(art) || !(e.frame in FRAMES)) return null;
+    return { id: e.uid, uid: e.uid, category: art.category, page: productUrl(art), image: art.image,
+      name: art.name, price: art.price + FRAMES[e.frame], details: [t("frame." + e.frame)] };
+  }
   const base = e && typeof e === "object" && PRODUCTS.find(p => p.custom === e.type);
   if (!base || !Array.isArray(e.planks) || !e.planks.length || e.planks.length > PANNEAU.max) return null;
   const n = e.planks.length;
@@ -111,6 +123,19 @@ function addCustomToSelection(entry){
   saveSelection(list);
   bumpCart();
   updateSelectionUI();
+}
+// Une illustration n'existe qu'en un exemplaire : on remplace le choix de cadre precedent
+function setArtworkFrame(id, frame){
+  const uid = "oeuvre-" + id;
+  const list = getSelection().filter(e => e !== id && !(typeof e === "object" && e.uid === uid));
+  list.push({ uid, type: "oeuvre", id, frame });
+  saveSelection(list);
+  bumpCart();
+  updateSelectionUI();
+}
+function artworkFrameInCart(id){
+  const entry = getSelection().find(e => typeof e === "object" && e.uid === "oeuvre-" + id);
+  return entry ? entry.frame : null;
 }
 function clearSelection(){ saveSelection([]); updateSelectionUI(); }
 
@@ -310,6 +335,16 @@ function openQuickView(id){
     document.body.style.overflow = "hidden";
     return;
   }
+  if (hasFrames(p) && isAvailable(p)) {
+    // Illustration : le cadre se choisit sur la fiche
+    addBtn.removeAttribute("data-add-id");
+    addBtn.disabled = false;
+    addBtn.querySelector("[data-add-label]").textContent = t("frame.choose");
+    addBtn.onclick = () => { window.location.href = productUrl(p); };
+    overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+    return;
+  }
   addBtn.setAttribute("data-add-id", p.id);
   addBtn.disabled = !isAvailable(p);
   addBtn.querySelector("[data-add-label]").textContent = addButtonLabel(p.id);
@@ -326,7 +361,7 @@ function closeQuickView(){
 /* ---------- Page d'accueil : savoir-faire, explorateur par element, galerie ---------- */
 const CRAFTS = [
   { key: "bois", cat: "decorations-a-poser", images: ["le-phare-des-marees", "voilier-en-bois-flotte-et-voile-en-toile-de-lin"] },
-  { key: "dessin", cat: "illustrations", images: ["intuition", "insouciance"] },
+  { key: "dessin", cat: "illustrations", href: "galerie.html", images: ["intuition", "insouciance"] },
   { key: "bijoux", cat: "bijoux", images: ["boucles-d-oreilles-reve-azur", "boucles-d-oreilles-terre-de-lune-1"] },
 ];
 
@@ -351,7 +386,7 @@ function renderCrafts(){
             <span>${t('craft.count').replace('{n}', items.length)}</span>
             <span>${t('craft.from').replace('{p}', formatPrice(min))}</span>
           </div>
-          <a class="btn btn-outline" href="boutique.html?cat=${c.cat}">${t('craft.cta')}</a>
+          <a class="btn btn-outline" href="${c.href || "boutique.html?cat=" + c.cat}">${t('craft.cta')}</a>
         </div>
       </article>
     `;
@@ -465,6 +500,7 @@ function renderBoutique(){
   if (!grid) return;
   injectProductListSchema();
   const params = new URLSearchParams(window.location.search);
+  if (params.get("cat") === "illustrations") { window.location.replace("galerie.html"); return; }
   let activeCat = params.get("cat") || "all";
   let activeEl = ELEMENT_ORDER.includes(params.get("el")) ? params.get("el") : null;
 
@@ -542,6 +578,32 @@ function renderBoutique(){
   document.addEventListener("langchange", draw);
 }
 
+/* ---------- Fiche d'une illustration : choix du cadre ---------- */
+function wireFrameChoice(){
+  const box = document.querySelector("[data-frame-choice]");
+  if (!box) return;
+  const id = box.getAttribute("data-product");
+  const p = productById(id);
+  const priceEl = document.querySelector("[data-pp-price]");
+  const addBtn = document.querySelector("[data-frame-add]");
+  const inCart = artworkFrameInCart(id);
+  if (inCart) box.querySelector(`input[value="${inCart}"]`).checked = true;
+  const frame = () => box.querySelector("input:checked").value;
+  const refresh = () => {
+    priceEl.textContent = formatPrice(p.price + FRAMES[frame()]);
+    addBtn.querySelector("[data-add-label]").textContent = artworkFrameInCart(id) === frame() ? t("product.added") : t("product.add");
+  };
+  box.addEventListener("change", refresh);
+  addBtn.addEventListener("click", () => { setArtworkFrame(id, frame()); refresh(); openCartPanel(); });
+  document.querySelector("[data-frame-buy]").addEventListener("click", () => {
+    setArtworkFrame(id, frame());
+    window.location.href = "commande.html";
+  });
+  document.addEventListener("langchange", refresh);
+  document.addEventListener("cartchange", refresh);
+  refresh();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderHome();
   renderBoutique();
@@ -554,6 +616,7 @@ document.addEventListener("DOMContentLoaded", () => {
     addToSelection(btn.getAttribute("data-buy-now"));
     window.location.href = "commande.html";
   }));
+  wireFrameChoice();
   wireSelectionPanel();
   document.addEventListener("langchange", () => {
     renderMarquee();

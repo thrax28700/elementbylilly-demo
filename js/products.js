@@ -333,9 +333,7 @@ const PRODUCTS = [
       "Parfait comme cadeau de naissance, pour Pâques ou pour tous les amoureux des animaux et de la nature, cette pièce unique apportera une note chaleureuse à votre intérieur.",
       "Technique : pointillage, marqueur alcool.",
       "Support : feuille blanche Marker Heavy Weight - Bleedproof - 160g/m - Winsor et Newton.",
-      "Année de création : 2026.",
-      "Cadre aluminium léger.",
-      "Livré avec certificat d'authenticité."
+      "Année de création : 2026."
     ]
   },
   {
@@ -359,9 +357,7 @@ const PRODUCTS = [
       "Idéale pour les amoureux des animaux et des ambiances bohèmes, cette pièce unique apportera du caractère et de la poésie à votre intérieur.",
       "Technique : pointillage, marqueur alcool.",
       "Support : feuille blanche Marker Heavy Weight - Bleedproof - 160g/m - Winsor et Newton.",
-      "Année de création : 2026.",
-      "Cadre aluminium léger.",
-      "Livré avec certificat d'authenticité."
+      "Année de création : 2026."
     ]
   },
   {
@@ -383,9 +379,7 @@ const PRODUCTS = [
       "Le style détaillé et aéré invite à la contemplation, parfait pour sublimer un intérieur cosy ou offrir comme cadeau chargé d'émotion.",
       "Technique : pointillage, marqueur alcool et dorure aquarelle.",
       "Support : feuille blanche Marker Heavy Weight - Bleedproof - 160g/m - Winsor et Newton.",
-      "Année de création : 2026.",
-      "Cadre aluminium léger.",
-      "Livré avec certificat d'authenticité."
+      "Année de création : 2026."
     ]
   },
   {
@@ -905,7 +899,8 @@ const PRODUCTS = [
   }
 ];
 
-const CATEGORY_ORDER = ["decorations-a-poser", "decorations-murales", "panneaux", "enfant", "illustrations", "bijoux"];
+// Les illustrations ne sont pas dans la boutique : elles sont presentees (et commandees) depuis la galerie
+const CATEGORY_ORDER = ["decorations-a-poser", "decorations-murales", "panneaux", "enfant", "bijoux"];
 
 // Les cinq elements de la marque — chaque creation est rattachee a ceux qui l'ont inspiree
 const ELEMENT_ORDER = ["eau", "terre", "feu", "air", "ether"];

@@ -9,11 +9,30 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const BASE = "https://elementbylilly.fr/";
 
+// Les illustrations en vente (js/products.js) ouvrent la galerie, avec leur prix et le choix du cadre sur leur fiche
+const catalog = fs.readFileSync(path.join(ROOT, "js/products.js"), "utf8");
+const { PRODUCTS } = new Function(catalog + "; return { PRODUCTS };")();
+const euro = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
+const FOR_SALE = PRODUCTS.filter(p => p.category === "illustrations").map(p => ({
+  id: p.id,
+  images: p.gallery || [p.image],
+  title: p.name,
+  product: p,
+  text: [p.description.find(t => t.length > 60)],
+  details: ["Numérotée et certifiée pièce unique", p.dimensions ? "Format " + p.dimensions.replace(/^.*format\s*/i, "") : "", "Sans cadre, cadre bois ou aluminium"].filter(Boolean),
+}));
+
 const SECTIONS = [
+  {
+    id: "dispo",
+    title: "Disponibles à l'achat",
+    intro: "Des dessins originaux, numérotés et certifiés pièces uniques. À commander sans cadre, avec un cadre bois (+5 €) ou un cadre aluminium (+15 €).",
+    works: FOR_SALE,
+  },
   {
     id: "dessins",
     title: "Les dessins",
-    intro: "Mandalas, animaux, portraits et cartes de voyage : des dessins originaux au trait minutieux, signés de la main d'Émilie.",
+    intro: "Mandalas, animaux, portraits et cartes de voyage : des dessins originaux au trait minutieux, numérotés, signés et certifiés par Émilie. Prix et encadrement sur demande.",
     works: [
       {
         id: "mandala-ocean-de-perles", photos: 4,
@@ -156,9 +175,15 @@ const SECTIONS = [
 
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const photo = (w, i) => `assets/img/galerie/${w.id}-${i}.jpg`;
+const photosOf = (w) => w.images || Array.from({ length: w.photos }, (_, i) => photo(w, i + 1));
+const STATUS = { vendu: "Vendu", reserve: "Réservé" };
 
 function work(w){
-  const photos = Array.from({ length: w.photos }, (_, i) => photo(w, i + 1));
+  const photos = photosOf(w);
+  const p = w.product;
+  const action = p
+    ? `<a class="gal-ask" href="creations/${p.id}.html"><span data-i18n="${p.status ? "galerie.see" : "galerie.order"}">${p.status ? "Voir l'œuvre" : "Choisir le cadre et commander"}</span> <span aria-hidden="true">→</span></a>`
+    : `<a class="gal-ask" href="contact.html?oeuvre=${encodeURIComponent(w.title)}"><span data-i18n="galerie.ask">Demander le prix ou une pièce similaire</span> <span aria-hidden="true">→</span></a>`;
   return `
         <article class="gal-work" id="${w.id}" data-gal-work>
           <button type="button" class="gal-media" data-gal-open aria-label="Agrandir la photo : ${esc(w.title)}">
@@ -169,10 +194,11 @@ function work(w){
             <button type="button" class="gal-thumb${i ? "" : " is-active"}" data-gal-thumb="${src}" aria-label="Photo ${i + 1} sur ${photos.length}"><img src="${src}" alt="" loading="lazy"></button>`).join("")}
           </div>` : ""}
           <div class="gal-body">
-            <h3>${esc(w.title)}</h3>
+            <h3>${esc(w.title)}</h3>${p ? `
+            <div class="gal-price">À partir de ${euro(p.price)}${p.status ? ` <span class="product-badge badge-${p.status}" data-i18n="status.${p.status}">${STATUS[p.status]}</span>` : ""}</div>` : ""}
             ${w.text.map(t => `<p>${esc(t)}</p>`).join("\n            ")}
             <ul class="gal-details">${w.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
-            <a class="gal-ask" href="contact.html?oeuvre=${encodeURIComponent(w.title)}"><span data-i18n="galerie.ask">Demander le prix ou une pièce similaire</span> <span aria-hidden="true">→</span></a>
+            ${action}
           </div>
         </article>`;
 }
@@ -211,7 +237,7 @@ const start = html.indexOf("<main>"), end = html.indexOf("</main>") + "</main>".
 html = html.slice(0, start) + main + html.slice(end);
 
 const title = "Galerie des créations : mandalas et dessins originaux | ELEMENT by Lilly";
-const desc = "Les créations d'Émilie en images : mandalas, éléphants, paon, corbeau, cartes France et Italie, eucalyptus et femme aux fleurs.";
+const desc = "Dessins originaux numérotés et certifiés, à commander avec ou sans cadre. Les créations d'Émilie en images : mandalas, éléphants, paon, corbeau, cartes France et Italie, eucalyptus et femme aux fleurs.";
 html = html
   .replace(/<html lang="fr"[^>]*>/, '<html lang="fr" data-title-key="meta.galerie.title">')
   .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
@@ -220,17 +246,17 @@ html = html
   .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`)
   .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`)
   .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${BASE}galerie.html">`)
-  .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${BASE}${photo(SECTIONS[0].works[0], 1)}">`)
+  .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${BASE}${photosOf(SECTIONS[0].works[0])[0]}">`)
   .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${esc(title)}">`)
   .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(desc)}">`)
-  .replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${BASE}${photo(SECTIONS[0].works[0], 1)}">`)
+  .replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${BASE}${photosOf(SECTIONS[0].works[0])[0]}">`)
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">\n${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Galerie des créations ELEMENT by Lilly",
     "url": BASE + "galerie.html",
     "hasPart": SECTIONS.flatMap(s => s.works).map(w => ({
-      "@type": "VisualArtwork", "name": w.title, "image": BASE + photo(w, 1),
+      "@type": "VisualArtwork", "name": w.title, "image": BASE + photosOf(w)[0],
       "creator": { "@type": "Person", "name": "Émilie" }, "description": w.text[0],
     })),
   }, null, 2)}\n</script>`)

@@ -1,7 +1,7 @@
 /* ELEMENT by Lilly — identite zen / nature (terre, eau, vegetal) */
 
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Parisienne&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,300,0..1,0&icon_names=air,arrow_forward,auto_awesome,back_hand,chat_bubble,check_circle,close,credit_card,diamond,eco,expand_more,landscape,local_fire_department,local_shipping,lock,package_2,photo_library,play_arrow,shopping_bag,storefront,straighten,undo,visibility,water_drop&display=block');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,300,0..1,0&icon_names=air,arrow_forward,auto_awesome,back_hand,chat_bubble,check_circle,close,credit_card,diamond,eco,expand_more,landscape,local_fire_department,local_shipping,lock,package_2,photo_library,play_arrow,shopping_bag,storefront,straighten,undo,verified,visibility,water_drop&display=block');
 
 :root{
   /* Palette ELEMENT by Lilly : coquillage (fond), bleu brume marine (principale),
@@ -1272,3 +1272,14 @@ p{ line-height:1.8; }
   .pan-config{ padding:18px; }
   .pan-board{ font-size:.92rem; letter-spacing:.2em; }
 }
+
+/* ---------- Illustrations : choix du cadre ---------- */
+.frame-choice{ width:100%; margin:0 0 6px; padding:0; border:0; display:flex; flex-direction:column; gap:8px; }
+.frame-choice legend{ margin-bottom:8px; font-weight:500; }
+.frame-option{ position:relative; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 16px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--bg-card); cursor:pointer; transition:border-color .2s, box-shadow .2s; }
+.frame-option input{ position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+.frame-option:has(input:checked){ border-color:var(--terre); box-shadow:0 0 0 1px var(--terre); }
+.frame-option:has(input:focus-visible){ outline:2px solid var(--terre); outline-offset:3px; }
+.frame-option small{ color:var(--text-soft); }
+.gal-price{ margin:4px 0 10px; font-size:1.05rem; color:var(--terre); }
+.gal-price .product-badge{ margin-left:8px; }
