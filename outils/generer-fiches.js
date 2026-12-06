@@ -17,6 +17,8 @@ const CAT = {
   "bijoux": { label: "Bijoux", alt: "boucles d'oreilles faites main en argile" },
   "decorations-a-poser": { label: "Décorations à poser", alt: "décoration faite main" },
   "decorations-murales": { label: "Décorations murales", alt: "décoration murale faite main" },
+  "panneaux": { label: "Panneaux personnalisés", alt: "flèches en bois peintes à la main" },
+  "enfant": { label: "Enfant", alt: "pièce en bois faite main pour enfant" },
   "illustrations": { label: "Illustrations", alt: "dessin original encadré d'Émilie" },
 };
 
@@ -25,6 +27,9 @@ const url = (p) => `creations/${slug(p)}.html`;
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const price = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
 const STATUS = { vendu: "Vendu", reserve: "Réservé" };
+// Prix affiche : « Prix sur demande », « À partir de 40 € » (piece a personnaliser) ou le prix
+const priceHTML = (p) => p.price == null ? `<span data-i18n="price.ask">Prix sur demande</span>`
+  : p.custom ? `À partir de ${price(p.price)}` : price(p.price);
 const AVAILABILITY = { vendu: "https://schema.org/SoldOut", reserve: "https://schema.org/LimitedAvailability" };
 const quoted = (name) => (name.match(/"([^"]+)"/) || [])[1];
 // Guillemets francais pour l'affichage : Boucles d'oreilles « Bleu de glace »
@@ -74,7 +79,7 @@ function card(p){
           <a class="product-media" href="${url(p)}"><img src="${p.image}" alt="${esc(nice(p.name) + ", " + CAT[p.category].alt)}" loading="lazy">${p.status ? `<span class="product-badge badge-${p.status}" data-i18n="status.${p.status}">${STATUS[p.status]}</span>` : ""}</a>
           <span class="product-cat">${CAT[p.category].label}</span>
           <h3 class="product-title"><a href="${url(p)}">${esc(nice(p.name))}</a></h3>
-          <div class="product-price">${price(p.price)}</div>
+          <div class="product-price">${priceHTML(p)}</div>
         </div>`;
 }
 
@@ -97,7 +102,15 @@ function page(p){
         "sku": slug(p),
         "category": CAT[p.category].label,
         "brand": { "@type": "Brand", "name": "ELEMENT by Lilly" },
-        "offers": {
+        "offers": p.price == null ? undefined : p.custom ? {
+          "@type": "AggregateOffer",
+          "url": pageUrl,
+          "priceCurrency": "EUR",
+          "lowPrice": p.price.toFixed(2),
+          "highPrice": "210.00",
+          "availability": "https://schema.org/MadeToOrder",
+          "seller": { "@type": "Organization", "name": "ELEMENT by Lilly", "url": BASE }
+        } : {
           "@type": "Offer",
           "url": pageUrl,
           "priceCurrency": "EUR",
@@ -136,7 +149,9 @@ function page(p){
 
   const share = "https://www.pinterest.com/pin/create/button/?url=" + encodeURIComponent(pageUrl)
     + "&media=" + encodeURIComponent(BASE + p.image) + "&description=" + encodeURIComponent(nice(p.name) + " — ELEMENT by Lilly");
-  const actions = p.status ? `
+  const actions = p.custom ? `
+          <div class="pan-config" data-panneau-config data-product="${p.id}"></div>` : p.price == null ? `
+          <a class="btn btn-primary" href="contact.html?prix=${encodeURIComponent(nice(p.name))}" data-i18n="product.askprice">Demander le prix</a>` : p.status ? `
           <button class="btn btn-primary" type="button" data-page-add data-add-id="${p.id}" disabled><span data-add-label>${STATUS[p.status]}</span></button>
           <a class="btn btn-outline" href="contact.html?items=${p.id}">Une pièce similaire sur mesure ?</a>` : `
           <button class="btn btn-primary" type="button" data-page-add data-add-id="${p.id}"><span data-add-label>Ajouter au panier</span></button>
@@ -158,7 +173,7 @@ function page(p){
       <div class="pp-body">
         <span class="product-cat" data-i18n="cat.${p.category}">${CAT[p.category].label}</span>
         <h1 class="pp-title">${esc(nice(p.name))}</h1>
-        <div class="pp-price">${price(p.price)}${p.status ? ` <span class="product-badge badge-${p.status}" data-i18n="status.${p.status}">${STATUS[p.status]}</span>` : ""}</div>
+        <div class="pp-price">${priceHTML(p)}${p.status ? ` <span class="product-badge badge-${p.status}" data-i18n="status.${p.status}">${STATUS[p.status]}</span>` : ""}</div>
         <div class="pp-desc">${richText(paragraphs)}</div>
         <ul class="pp-facts">
           <li><span class="ms" aria-hidden="true">back_hand</span>Pièce faite main par Émilie</li>
@@ -188,7 +203,10 @@ function page(p){
   </div>
 </main>`;
 
-  return h + main + tail.replace('<a href="boutique.html" class="active"', '<a href="boutique.html"');
+  let end = tail.replace('<a href="boutique.html" class="active"', '<a href="boutique.html"');
+  // Le configurateur des panneaux n'est charge que sur sa fiche
+  if (p.custom) end = end.replace(/(<script src="js\/main\.js(\?v=\d+)?"><\/script>)/, '<script src="js/panneaux.js$2"></script>\n$1');
+  return h + main + end;
 }
 
 const outDir = path.join(ROOT, "creations");

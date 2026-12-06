@@ -2,6 +2,8 @@
 // Champs optionnels :
 //   "status": "vendu" ou "reserve"  -> la piece reste visible mais ne peut plus etre achetee
 //   "dimensions": "18 x 12 x 9 cm"   -> affiche sur la fiche (sinon : « sur demande »)
+//   "price": null                    -> « Prix sur demande » : bouton vers le formulaire de contact
+//   "custom": "panneau"              -> fiche avec configurateur (planches, textes, couleurs) : voir js/panneaux.js
 // Apres modification : node outils/generer-fiches.js
 const PRODUCTS = [
   {
@@ -256,6 +258,56 @@ const PRODUCTS = [
       "- Idéal comme idée cadeau ou élément déco",
       "- Poids léger, facile à déplacer",
       "Offrez-vous ce petit bijou d'artisanat pour une ambiance cosy et authentique."
+    ]
+  },
+  {
+    "id": "panneau-personnalise",
+    "category": "panneaux",
+    "custom": "panneau",
+    "name": "Panneau indicateur personnalisé",
+    "price": 40,
+    "image": "assets/img/products/panneau-personnalise-1.jpg",
+    "gallery": [
+      "assets/img/products/panneau-personnalise-1.jpg",
+      "assets/img/products/panneau-personnalise-2.jpg"
+    ],
+    "elements": [
+      "terre",
+      "eau"
+    ],
+    "description": [
+      "Des flèches en bois peint, comme un poteau indicateur de bord de mer : vous choisissez les mots, les couleurs et, si vous le souhaitez, un petit dessin. Émilie peint chaque planche à la main, lettres au pochoir comprises.",
+      "Pour le jardin, la terrasse, l'entrée ou la maison de vacances : « Océan », « Plage », « Potager », « Ker Breizh », le prénom des enfants ou le nom de la maison… tout est possible.",
+      "Composez votre panneau :",
+      "- De 1 à 6 planches",
+      "- Un texte et une couleur pour chaque planche",
+      "- Un logo ou un dessin en option, offert",
+      "Tarif dégressif :",
+      "- 1re planche : 40 €",
+      "- Chaque planche ajoutée coûte 2 € de moins que la précédente : 38 €, 36 €, 34 €, 32 €, 30 €",
+      "Émilie vous recontacte pour valider le visuel avant de peindre."
+    ]
+  },
+  {
+    "id": "portique-d-eveil",
+    "category": "enfant",
+    "name": "Portique d'éveil en bois",
+    "price": null,
+    "image": "assets/img/products/portique-d-eveil-1.jpg",
+    "gallery": [
+      "assets/img/products/portique-d-eveil-1.jpg",
+      "assets/img/products/portique-d-eveil-2.jpg"
+    ],
+    "elements": [
+      "terre",
+      "air"
+    ],
+    "description": [
+      "Un portique d'éveil pour bébé, en bois naturel aux pieds teintés de rose poudré. Quatre suspensions de perles en bois et de pompons de feutrine aux tons orange, moutarde et crème accompagnent de petits animaux en bois : oiseau, éléphant, cheval à bascule et ourson.",
+      "Une pièce douce et naturelle, pensée pour éveiller la curiosité des tout-petits et décorer joliment leur chambre.",
+      "Matériaux :",
+      "- Bois, perles en bois, pompons de feutrine",
+      "- Couleurs personnalisables sur demande"
     ]
   },
   {
@@ -853,7 +905,7 @@ const PRODUCTS = [
   }
 ];
 
-const CATEGORY_ORDER = ["decorations-a-poser", "decorations-murales", "illustrations", "bijoux"];
+const CATEGORY_ORDER = ["decorations-a-poser", "decorations-murales", "panneaux", "enfant", "illustrations", "bijoux"];
 
 // Les cinq elements de la marque — chaque creation est rattachee a ceux qui l'ont inspiree
 const ELEMENT_ORDER = ["eau", "terre", "feu", "air", "ether"];

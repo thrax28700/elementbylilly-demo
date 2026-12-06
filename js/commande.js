@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return items.map(p => `
       <div class="checkout-line">
         <img src="${p.image}" alt="${productAlt(p)}">
-        <div><div>${p.name}</div><div class="product-price">${formatPrice(p.price)}</div></div>
+        <div><div>${p.name}</div>${p.details ? `<ul class="selection-details">${p.details.map(d => `<li>${escHTML(d)}</li>`).join("")}</ul>` : ""}<div class="product-price">${formatPrice(p.price)}</div></div>
         ${removable ? `<button class="remove" type="button" aria-label="${t("selection.remove")}" data-line-remove="${p.id}">&times;</button>` : ""}
       </div>`).join("");
   }

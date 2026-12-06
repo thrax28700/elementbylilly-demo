@@ -1,7 +1,7 @@
 // ELEMENT by Lilly — genere galerie.html : les oeuvres d'Emilie qui ne sont pas (encore) en boutique.
 // Pour ajouter une oeuvre : deposer les photos dans assets/img/galerie/ (nom-1.jpg, nom-2.jpg...), completer WORKS ci-dessous,
 // puis lancer :  node outils/generer-galerie.js && node outils/versionner.js && node outils/generer-fiches.js
-// Ordre de la page : le bois d'abord, puis les dessins.
+// Les pieces en bois sont en boutique (parties Enfant et Panneaux personnalises) : la galerie montre les dessins.
 
 const fs = require("fs");
 const path = require("path");
@@ -10,40 +10,6 @@ const ROOT = path.join(__dirname, "..");
 const BASE = "https://elementbylilly.fr/";
 
 const SECTIONS = [
-  {
-    id: "bois",
-    title: "Le bois",
-    intro: "Des pièces en bois façonnées et peintes à la main, pour la chambre d'un tout-petit, le jardin ou la maison de vacances.",
-    works: [
-      {
-        id: "portique-d-eveil", photos: 2,
-        title: "Portique d'éveil en bois",
-        text: [
-          "Un portique d'éveil pour bébé, en bois naturel aux pieds teintés de rose poudré. Quatre suspensions de perles en bois et de pompons de feutrine aux tons orange, moutarde et crème accompagnent de petits animaux en bois : oiseau, éléphant, cheval à bascule et ourson.",
-          "Une pièce douce et naturelle, pensée pour éveiller la curiosité des tout-petits et décorer joliment leur chambre.",
-        ],
-        details: ["Bois, perles en bois, pompons de feutrine", "Couleurs personnalisables sur demande"],
-      },
-      {
-        id: "panneaux-bord-de-mer", photos: 1,
-        title: "Panneaux indicateurs « Bord de mer »",
-        text: [
-          "Cinq flèches en bois peint, comme un poteau de plage : Océan, Plage, Atelier, Refuge et Hamac. Chaque planche a sa couleur, ses lettres au pochoir et son petit dessin peint à la main : la vague, le parasol, les outils de l'atelier, la maison aux cœurs, le hamac entre les palmiers.",
-          "Pour le jardin, la terrasse ou la maison de vacances. Les mots et les dessins peuvent être choisis ensemble.",
-        ],
-        details: ["Bois peint, lettres au pochoir", "Textes et dessins personnalisables"],
-      },
-      {
-        id: "panneaux-bretagne", photos: 1,
-        title: "Panneaux indicateurs « Bretagne »",
-        text: [
-          "Une série aux couleurs de l'Ouest : Potager, Ker Breizh, Phar'Ouest, L'Atlantique, Crêperie et Brocéliande. Le bois est patiné pour un aspect vieilli, et chaque flèche porte un dessin peint à la main : les légumes du potager, la maison aux cœurs, le phare, la vague, la crêpe qui saute et la fée de la forêt.",
-          "Une décoration pleine d'humour et de tendresse pour les amoureux de la Bretagne.",
-        ],
-        details: ["Bois peint et patiné, lettres au pochoir", "Textes et dessins personnalisables"],
-      },
-    ],
-  },
   {
     id: "dessins",
     title: "Les dessins",
@@ -217,7 +183,6 @@ const main = `<main>
       <span class="eyebrow" data-i18n="galerie.eyebrow">L'atelier en images</span>
       <h1 data-i18n="galerie.title">Galerie des créations</h1>
       <p class="lead" data-i18n="galerie.lead">Des pièces uniques, déjà parties ou encore à l'atelier. Une œuvre vous plaît ? Émilie peut vous indiquer son prix ou créer une pièce dans le même esprit.</p>
-      <nav class="gal-jump" aria-label="Sections de la galerie">${SECTIONS.map(s => `<a href="galerie.html#${s.id}" data-i18n="galerie.${s.id}">${s.title}</a>`).join("")}</nav>
     </div>
   </section>
 ${SECTIONS.map(s => `
@@ -245,8 +210,8 @@ let html = fs.readFileSync(path.join(ROOT, "histoire.html"), "utf8");
 const start = html.indexOf("<main>"), end = html.indexOf("</main>") + "</main>".length;
 html = html.slice(0, start) + main + html.slice(end);
 
-const title = "Galerie des créations : mandalas, dessins et bois peint | ELEMENT by Lilly";
-const desc = "Les créations d'Émilie en images : mandalas, éléphants, paon, corbeau, cartes France et Italie, aquarelles, panneaux en bois peint et portique d'éveil.";
+const title = "Galerie des créations : mandalas et dessins originaux | ELEMENT by Lilly";
+const desc = "Les créations d'Émilie en images : mandalas, éléphants, paon, corbeau, cartes France et Italie, eucalyptus et femme aux fleurs.";
 html = html
   .replace(/<html lang="fr"[^>]*>/, '<html lang="fr" data-title-key="meta.galerie.title">')
   .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
@@ -255,10 +220,10 @@ html = html
   .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`)
   .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`)
   .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${BASE}galerie.html">`)
-  .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${BASE}${photo(SECTIONS[1].works[0], 1)}">`)
+  .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${BASE}${photo(SECTIONS[0].works[0], 1)}">`)
   .replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${esc(title)}">`)
   .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(desc)}">`)
-  .replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${BASE}${photo(SECTIONS[1].works[0], 1)}">`)
+  .replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${BASE}${photo(SECTIONS[0].works[0], 1)}">`)
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">\n${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "CollectionPage",

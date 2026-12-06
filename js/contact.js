@@ -5,11 +5,12 @@ const CONTACT_EMAIL = "contact@elementbylilly.fr";
 
 function buildSelectionSummary(){
   const params = new URLSearchParams(window.location.search);
-  const ids = (params.get("items") || "").split(",").filter(Boolean);
-  if (!ids.length) return "";
-  const items = ids.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+  const raw = params.get("items") || "";
+  if (!raw) return "";
+  // « panier » : tout le panier (y compris les panneaux composes) ; sinon une liste d'identifiants
+  const items = raw === "panier" ? selectionItems() : raw.split(",").map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
   if (!items.length) return "";
-  const lines = items.map(p => `- ${p.name} (${formatPrice(p.price)})`);
+  const lines = items.map(p => `- ${p.name} (${formatPrice(p.price)})` + (p.details ? p.details.map(d => `\n    ${d}`).join("") : ""));
   const total = items.reduce((s,p) => s + p.price, 0);
   return lines.join("\n") + `\n\n${t("selection.total")} : ${formatPrice(total)}`;
 }
@@ -26,6 +27,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const artwork = new URLSearchParams(window.location.search).get("oeuvre");
   if (artwork && messageField && !messageField.value) {
     messageField.value = t("contact.artwork").replace("{o}", artwork) + "\n\n";
+  }
+  // Piece « prix sur demande » (ex. portique d'eveil)
+  const asked = new URLSearchParams(window.location.search).get("prix");
+  if (asked && messageField && !messageField.value) {
+    messageField.value = t("contact.askprice").replace("{o}", asked) + "\n\n";
   }
 
   form.addEventListener("submit", (e) => {

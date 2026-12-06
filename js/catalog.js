@@ -1,18 +1,63 @@
 // ELEMENT by Lilly — catalogue, filtres, apercu rapide, selection (liste d'envies)
 
+function escHTML(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
 function formatPrice(n){
   const lang = getCurrentLang();
   return new Intl.NumberFormat(lang === "en" ? "en-IE" : lang === "es" ? "es-ES" : "fr-FR", { style: "currency", currency: "EUR" }).format(n);
 }
 
 // Adresse de la fiche detaillee d'une creation (pages generees par outils/generer-fiches.js)
-function productUrl(p){ return "creations/" + p.id.replace(/-1$/, "") + ".html"; }
+function productUrl(p){ return p.page || ("creations/" + p.id.replace(/-1$/, "") + ".html"); }
+
+// Prix affiche : « Prix sur demande », « A partir de 40 € » (piece a personnaliser) ou le prix
+function priceText(p){
+  if (p.price == null) return t("price.ask");
+  if (p.custom) return t("price.from").replace("{p}", formatPrice(p.price));
+  return formatPrice(p.price);
+}
+
+/* ---------- Panneaux personnalises ---------- */
+// 1re planche 40 €, chaque planche ajoutee coute 2 € de moins que la precedente (38, 36...), 6 planches au plus.
+const PANNEAU = { first: 40, step: 2, max: 6 };
+function panneauPrice(n){
+  let total = 0;
+  for (let k = 0; k < n; k++) total += PANNEAU.first - PANNEAU.step * k;
+  return total;
+}
+// Couleurs proposees pour les planches (les noms sont dans i18n.js : col.bleu, col.sable...)
+const PANNEAU_COLORS = {
+  "bleu": "#1f5fbf", "bleu-cyan": "#00a8c6", "bleu-ciel": "#8ccfee", "bleu-nuit": "#1b2a4a",
+  "beige": "#e6d5b8", "sable": "#d8b98a", "jaune": "#f2c230", "jaune-fluo": "#e4f53a",
+  "vert-fonce": "#1f4d2b", "vert": "#3f8f3a", "vert-clair": "#9fd37a", "noir": "#1a1a1a",
+  "blanc": "#ffffff", "rose": "#f2a7c3", "orange": "#f08a24", "rouge": "#c8302c", "violet": "#6e3d9a"
+};
+// Texte lisible sur la couleur de la planche : blanc sur fonce, encre sur clair
+function inkOn(hex){
+  const n = parseInt(hex.slice(1), 16);
+  const lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  return lum > 0.6 ? "#2b2b2b" : "#ffffff";
+}
+// Un panneau compose est garde dans le panier sous la forme { uid, type, planks:[{text,color}], logo }
+function customItem(e){
+  const base = e && typeof e === "object" && PRODUCTS.find(p => p.custom === e.type);
+  if (!base || !Array.isArray(e.planks) || !e.planks.length || e.planks.length > PANNEAU.max) return null;
+  const n = e.planks.length;
+  return {
+    id: e.uid, uid: e.uid, category: base.category, page: productUrl(base), image: base.image,
+    name: n > 1 ? t("pan.name").replace("{n}", n) : t("pan.name1"),
+    price: panneauPrice(n),
+    details: e.planks.map(pl => `${pl.text} · ${t("col." + pl.color)}`).concat(e.logo ? [t("pan.logo.short") + " : " + e.logo] : [])
+  };
+}
 
 // Texte alternatif descriptif, utile a Google Images comme aux lecteurs d'ecran
 function productAlt(p){
   if (p.category === "bijoux") return p.name + ", boucles d'oreilles faites main en argile";
   if (p.category === "illustrations") return p.name + ", dessin original encadré d'Émilie";
   if (p.category === "decorations-murales") return p.name + ", décoration murale faite main";
+  if (p.category === "panneaux") return p.name + ", flèches en bois peintes à la main";
+  if (p.category === "enfant") return p.name + ", pièce en bois faite main pour enfant";
   return p.name + ", décoration faite main";
 }
 
@@ -29,7 +74,7 @@ const SHOP = {
     { id: "retrait", price: 0 }
   ]
 };
-function isAvailable(p){ return !!p && !p.status; }
+function isAvailable(p){ return !!p && !p.status && p.price != null; }
 function statusLabel(p){ return p && p.status ? t("status." + p.status) : ""; }
 function shippingCost(option, subtotal){
   if (!option) return 0;
@@ -43,20 +88,30 @@ function getSelection(){
   let list = [];
   try { list = JSON.parse(localStorage.getItem(SELECTION_KEY)) || []; } catch(e){}
   // Une piece vendue ou retiree du catalogue sort automatiquement du panier
-  return list.filter(id => isAvailable(PRODUCTS.find(p => p.id === id)));
+  return list.filter(e => typeof e === "string" ? isAvailable(PRODUCTS.find(p => p.id === e)) : !!customItem(e));
 }
+function resolveEntry(e){ return typeof e === "string" ? PRODUCTS.find(p => p.id === e) : customItem(e); }
 function saveSelection(list){ try { localStorage.setItem(SELECTION_KEY, JSON.stringify(list)); } catch(e){} }
 function isSelected(id){ return getSelection().includes(id); }
-function selectionItems(){ return getSelection().map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean); }
+function selectionItems(){ return getSelection().map(resolveEntry).filter(Boolean); }
 function toggleSelection(id){
-  if (!isAvailable(PRODUCTS.find(p => p.id === id))) return;
   let list = getSelection();
+  const custom = list.find(e => typeof e === "object" && e.uid === id);
+  if (custom) { saveSelection(list.filter(e => e !== custom)); updateSelectionUI(); return; }
+  if (!isAvailable(PRODUCTS.find(p => p.id === id))) return;
   if (list.includes(id)) list = list.filter(x => x !== id);
   else { list.push(id); bumpCart(); }
   saveSelection(list);
   updateSelectionUI();
 }
 function addToSelection(id){ if (!isSelected(id)) toggleSelection(id); }
+function addCustomToSelection(entry){
+  const list = getSelection();
+  list.push(entry);
+  saveSelection(list);
+  bumpCart();
+  updateSelectionUI();
+}
 function clearSelection(){ saveSelection([]); updateSelectionUI(); }
 
 // Petit signe sur l'icone du panier quand on ajoute une piece
@@ -137,6 +192,7 @@ function renderSelectionPanel(){
         <a href="${productUrl(p)}"><img src="${p.image}" alt="${productAlt(p)}"></a>
         <div>
           <a class="product-title" href="${productUrl(p)}">${p.name}</a>
+          ${p.details ? `<ul class="selection-details">${p.details.map(d => `<li>${escHTML(d)}</li>`).join("")}</ul>` : ""}
           <div class="product-price">${formatPrice(p.price)}</div>
         </div>
         <button class="remove" type="button" aria-label="${t("selection.remove")}" data-remove-id="${p.id}">&times;</button>
@@ -166,8 +222,7 @@ function wireSelectionPanel(){
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
   panel.querySelector(".selection-clear-btn").addEventListener("click", clearSelection);
   panel.querySelector(".selection-send-btn").addEventListener("click", () => {
-    const ids = getSelection();
-    window.location.href = "contact.html" + (ids.length ? ("?items=" + ids.join(",")) : "");
+    window.location.href = "contact.html" + (getSelection().length ? "?items=panier" : "");
   });
   updateSelectionUI();
 }
@@ -179,13 +234,13 @@ function productCardHTML(p){
       <div class="product-media">
         <img src="${p.image}" alt="${productAlt(p)}" loading="lazy">
         ${p.status ? `<span class="product-badge badge-${p.status}">${statusLabel(p)}</span>` : ""}
-        <button class="product-quick" data-quickview-id="${p.id}" aria-label="${t('product.quickview')}">
+        ${p.custom ? "" : `<button class="product-quick" data-quickview-id="${p.id}" aria-label="${t('product.quickview')}">
           <span class="ms" aria-hidden="true">visibility</span>
-        </button>
+        </button>`}
       </div>
       <span class="product-cat" data-i18n="cat.${p.category}">${t('cat.' + p.category)}</span>
       <h3 class="product-title"><a href="${productUrl(p)}">${p.name}</a></h3>
-      <div class="product-price">${formatPrice(p.price)}</div>
+      <div class="product-price">${priceText(p)}</div>
     </div>
   `;
 }
@@ -200,6 +255,8 @@ function wireProductCards(container){
   container.querySelectorAll(".product-card").forEach(card => {
     card.addEventListener("click", (e) => {
       if (e.target.closest("a")) return;
+      const p = PRODUCTS.find(x => x.id === card.getAttribute("data-product-id"));
+      if (p && p.custom) { window.location.href = productUrl(p); return; }
       openQuickView(card.getAttribute("data-product-id"));
     });
   });
@@ -241,8 +298,18 @@ function openQuickView(id){
   overlay.querySelector("[data-modal-page]").href = productUrl(p);
   overlay.querySelector(".product-cat").textContent = t("cat." + p.category);
   overlay.querySelector(".modal-body .product-title").textContent = p.name;
-  overlay.querySelector(".modal-price").textContent = formatPrice(p.price);
+  overlay.querySelector(".modal-price").textContent = priceText(p);
   const addBtn = overlay.querySelector("[data-modal-add]");
+  if (p.price == null) {
+    // Prix sur demande : le bouton mene au formulaire de contact
+    addBtn.removeAttribute("data-add-id");
+    addBtn.disabled = false;
+    addBtn.querySelector("[data-add-label]").textContent = t("product.askprice");
+    addBtn.onclick = () => { window.location.href = "contact.html?prix=" + encodeURIComponent(p.name); };
+    overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+    return;
+  }
   addBtn.setAttribute("data-add-id", p.id);
   addBtn.disabled = !isAvailable(p);
   addBtn.querySelector("[data-add-label]").textContent = addButtonLabel(p.id);
@@ -375,7 +442,7 @@ function injectProductListSchema(){
         "category": t("cat." + p.category),
         "image": base + p.image,
         "url": base + productUrl(p),
-        "offers": {
+        "offers": p.price == null ? undefined : {
           "@type": "Offer",
           "priceCurrency": "EUR",
           "price": p.price,

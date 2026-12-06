@@ -126,6 +126,22 @@
     <image:image><image:loc>https://elementbylilly.fr/assets/img/products/hotel-en-bois-3.jpg</image:loc><image:title>Hôtel en bois</image:title></image:image>
   </url>
   <url>
+    <loc>https://elementbylilly.fr/creations/panneau-personnalise.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://elementbylilly.fr/assets/img/products/panneau-personnalise-1.jpg</image:loc><image:title>Panneau indicateur personnalisé</image:title></image:image>
+    <image:image><image:loc>https://elementbylilly.fr/assets/img/products/panneau-personnalise-2.jpg</image:loc><image:title>Panneau indicateur personnalisé</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://elementbylilly.fr/creations/portique-d-eveil.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://elementbylilly.fr/assets/img/products/portique-d-eveil-1.jpg</image:loc><image:title>Portique d'éveil en bois</image:title></image:image>
+    <image:image><image:loc>https://elementbylilly.fr/assets/img/products/portique-d-eveil-2.jpg</image:loc><image:title>Portique d'éveil en bois</image:title></image:image>
+  </url>
+  <url>
     <loc>https://elementbylilly.fr/creations/insouciance.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
