@@ -207,7 +207,7 @@ p{ margin:0 0 1em; color:var(--text-soft); }
 }
 .ehero-actions{ display:flex; gap:14px; flex-wrap:wrap; opacity:0; animation:riseIn .9s ease forwards .55s; }
 .btn-ghost{ background:transparent; color:#fff; border-color:rgba(255,255,255,.5); }
-.btn-ghost:hover, .btn-ghost.is-on{ background:rgba(255,255,255,.14); border-color:#fff; transform:translateY(-2px); }
+.btn-ghost:hover{ background:rgba(255,255,255,.14); border-color:#fff; transform:translateY(-2px); }
 
 .ehero-elements{
   display:flex; gap:22px; margin-top:52px; flex-wrap:wrap;
@@ -247,32 +247,13 @@ p{ margin:0 0 1em; color:var(--text-soft); }
   content:''; position:absolute; inset:12%; border-radius:50%;
   background:radial-gradient(circle, rgba(0,0,0,.28) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 72%);
 }
-.emblem{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 14px rgba(255,255,255,.18)); }
 .ehero-logo{
   position:absolute; left:50%; top:50%; width:72%; height:auto; transform:translate(-50%, -50%);
   filter:drop-shadow(0 6px 24px rgba(0,0,0,.35)) drop-shadow(0 0 22px rgba(255,214,140,.22));
   animation:logoFloat 7s ease-in-out infinite;
 }
 @keyframes logoFloat{ 0%,100%{ transform:translate(-50%, -50%); } 50%{ transform:translate(-50%, calc(-50% - 6px)); } }
-.emb-spin{ transform-box:view-box; transform-origin:50% 50%; }
-.emb-spin{ animation:spin 90s linear infinite; }
-.emb-el{ opacity:.4; cursor:pointer; pointer-events:bounding-box; transition:opacity .8s ease, filter .8s ease; }
-.emb-el:hover{ opacity:.8; }
-.ehero[data-mode="eau"] .emb-eau,
-.ehero[data-mode="terre"] .emb-terre,
-.ehero[data-mode="feu"] .emb-feu,
-.ehero[data-mode="air"] .emb-air,
-.ehero[data-mode="ether"] .emb-ether{ opacity:1; filter:drop-shadow(0 0 6px currentColor); }
-.ehero-portal-ring{
-  position:absolute; inset:-18px; border-radius:50%; animation:spin 40s linear infinite;
-}
-.ehero-portal-ring::after{
-  content:''; position:absolute; top:-5px; left:50%; width:10px; height:10px; border-radius:50%;
-  background:var(--el-accent); box-shadow:0 0 18px var(--el-accent); transition:background 1.2s ease;
-}
-@media (prefers-reduced-motion: reduce){
-  .emb-spin, .ehero-logo{ animation:none; }
-}
+@media (prefers-reduced-motion: reduce){ .ehero-logo{ animation:none; } }
 .ehero-caption{ text-align:center; max-width:360px; }
 .ehero-element-name{
   display:block; font-family:var(--font-script); font-weight:400;
@@ -289,9 +270,6 @@ p{ margin:0 0 1em; color:var(--text-soft); }
   .ehero-actions, .ehero-elements{ justify-content:center; }
   .ehero-elements{ gap:14px; margin-top:40px; }
   .ehero-elements .ms{ width:50px; height:50px; font-size:22px; }
-}
-@media (prefers-reduced-motion: reduce){
-  .ehero-portal-ring{ animation:none; }
 }
 
 @keyframes riseIn{ from{ opacity:0; transform:translateY(18px);} to{ opacity:1; transform:translateY(0);} }
@@ -783,7 +761,6 @@ img, svg{
 .shop-dot-decorations-a-poser{ background:var(--el-terre); }
 .shop-dot-panneaux{ background:var(--el-eau); }
 .shop-dot-enfant{ background:var(--el-air); }
-.shop-dot-illustrations{ background:var(--el-ether); }
 .shop-dot-bijoux{ background:var(--el-eau); }
 @media (max-width: 980px){
   .shop-section{ padding-top:56px; margin-top:56px; }
@@ -854,8 +831,6 @@ p{ line-height:1.8; }
 .ehero-elements{ gap:26px; }
 .ehero-elements .ms{ border-color:rgba(255,255,255,.22); background:transparent; }
 .ehero-elements button.is-active .ms{ box-shadow:0 0 0 5px rgba(255,255,255,.08), 0 0 28px var(--el-accent); }
-.emb-spin{ animation-duration:160s; }
-.ehero-portal-ring{ animation-duration:70s; }
 
 /* Bandeau des elements : plus lent, plus leger */
 .marquee{ padding:18px 0; }
@@ -1261,8 +1236,6 @@ p{ line-height:1.8; }
 .pan-dir span{ display:inline-block; padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:var(--bg); font-size:.88rem; transition:border-color .2s, background .2s, color .2s; }
 .pan-dir input:checked + span{ border-color:var(--terre); background:var(--terre); color:#fff; }
 .pan-dir input:focus-visible + span{ outline:2px solid var(--terre); outline-offset:3px; }
-.pan-logo-toggle{ display:flex; align-items:center; gap:10px; cursor:pointer; }
-.pan-logo-toggle input{ width:18px; height:18px; accent-color:var(--terre); }
 .pan-logo-text{ resize:vertical; margin-top:-8px; }
 .pan-total{ display:flex; justify-content:space-between; align-items:baseline; padding-top:14px; border-top:1px solid var(--line); font-size:1.05rem; }
 .pan-total strong{ font-family:var(--font-serif); font-size:1.5rem; }

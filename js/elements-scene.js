@@ -193,9 +193,8 @@ document.addEventListener("DOMContentLoaded", () => {
     particles.forEach(p => { if (p.mode !== mode) spawn(p, true); p.age = 60; drawParticle(p); });
   }
 
-  // ---------- Interface : boutons d'element, embleme, phrase ----------
+  // ---------- Interface : boutons d'element, phrase ----------
   const buttons = hero.querySelectorAll("[data-element]");
-  const emblemSymbols = hero.querySelectorAll(".emb-el");
   const nameEl = hero.querySelector("[data-element-name]");
   const lineEl = hero.querySelector("[data-element-line]");
 
@@ -221,12 +220,6 @@ document.addEventListener("DOMContentLoaded", () => {
   buttons.forEach(b => b.addEventListener("click", () => {
     userChose = true;
     setActiveElement(b.getAttribute("data-element"), "hero");
-  }));
-
-  // Les symboles de l'embleme sont aussi cliquables
-  emblemSymbols.forEach(g => g.addEventListener("click", () => {
-    userChose = true;
-    setActiveElement(g.getAttribute("class").match(/emb-(eau|terre|feu|air|ether)/)[1], "hero");
   }));
 
   // Tant que le visiteur n'a rien choisi, les elements se succedent lentement

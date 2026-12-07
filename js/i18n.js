@@ -63,7 +63,6 @@ const I18N = {
     "price.ask": "Prix sur demande",
     "price.from": "À partir de {p}",
     "product.askprice": "Demander le prix",
-    "product.customize": "Personnaliser",
     "contact.askprice": "Bonjour Émilie, je suis intéressé(e) par : {o}. Pourriez-vous m'indiquer son prix ?",
     "pan.title": "Composez votre panneau",
     "pan.count": "Nombre de planches",
@@ -156,7 +155,6 @@ const I18N = {
     "boutique.lead": "Boucles d'oreilles en argile, décorations en bois flotté et dessins originaux : chaque pièce est unique, façonnée à la main par Émilie dans son atelier d'Eure-et-Loir.",
     "boutique.empty": "Aucun article dans cette catégorie pour le moment.",
     "shop.intro.decorations-a-poser": "Phares, falaises, villages et voiliers sculptés dans le bois flotté et le chêne. Chaque pièce est unique.",
-    "shop.intro.illustrations": "Dessins originaux au trait minutieux, encadrés et prêts à accrocher.",
     "shop.intro.bijoux": "Boucles d'oreilles en argile façonnées à la main, légères et colorées comme des paysages.",
 
     "product.quickview": "Aperçu rapide",
@@ -338,7 +336,6 @@ const I18N = {
     "price.ask": "Price on request",
     "price.from": "From {p}",
     "product.askprice": "Ask for the price",
-    "product.customize": "Customize",
     "contact.askprice": "Hello Émilie, I'm interested in: {o}. Could you tell me its price?",
     "pan.title": "Design your sign",
     "pan.count": "Number of boards",
@@ -431,7 +428,6 @@ const I18N = {
     "boutique.lead": "Clay earrings, driftwood decor and original drawings: every piece is unique, handmade by Émilie in her workshop in Eure-et-Loir, France.",
     "boutique.empty": "No item in this category yet.",
     "shop.intro.decorations-a-poser": "Lighthouses, cliffs, villages and sailboats carved from driftwood and oak. Every piece is one of a kind.",
-    "shop.intro.illustrations": "Original drawings with a meticulous line, framed and ready to hang.",
     "shop.intro.bijoux": "Handmade clay earrings, light and colorful like landscapes.",
 
     "product.quickview": "Quick view",
@@ -613,7 +609,6 @@ const I18N = {
     "price.ask": "Precio a consultar",
     "price.from": "Desde {p}",
     "product.askprice": "Pedir el precio",
-    "product.customize": "Personalizar",
     "contact.askprice": "Hola Émilie, me interesa: {o}. ¿Podrías indicarme su precio?",
     "pan.title": "Diseña tu letrero",
     "pan.count": "Número de tablas",
@@ -706,7 +701,6 @@ const I18N = {
     "boutique.lead": "Pendientes de arcilla, decoración de madera flotante y dibujos originales: cada pieza es única, hecha a mano por Émilie en su taller de Eure-et-Loir (Francia).",
     "boutique.empty": "Todavía no hay artículos en esta categoría.",
     "shop.intro.decorations-a-poser": "Faros, acantilados, pueblos y veleros tallados en madera flotante y roble. Cada pieza es única.",
-    "shop.intro.illustrations": "Dibujos originales de trazo minucioso, enmarcados y listos para colgar.",
     "shop.intro.bijoux": "Pendientes de arcilla hechos a mano, ligeros y coloridos como paisajes.",
 
     "product.quickview": "Vista rápida",

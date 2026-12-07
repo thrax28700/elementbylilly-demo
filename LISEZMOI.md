@@ -1,6 +1,6 @@
 # ELEMENT by Lilly — site de démonstration
 
-Ce dossier contient un site vitrine complet, construit à partir des **vraies photos et vrais prix** actuellement en ligne sur elementbylilly.fr (27 articles répartis en 4 catégories), avec une nouvelle page de couverture, une identité "zen / nature", un site multilingue (FR / EN / ES), une version installable comme application mobile (PWA), et un générateur de QR code pour les pubs.
+Ce dossier contient un site vitrine complet, construit à partir des **vraies photos et vrais prix** actuellement en ligne sur elementbylilly.fr (46 articles : boutique, galerie de dessins, panneaux personnalisés), avec une nouvelle page de couverture, une identité "zen / nature", un site multilingue (FR / EN / ES), une version installable comme application mobile (PWA), et un générateur de QR code pour les pubs.
 
 C'est un **prototype à montrer à Lilly** — aucun code n'est requis de sa part pour le voir en ligne.
 
@@ -18,11 +18,6 @@ C'est un **prototype à montrer à Lilly** — aucun code n'est requis de sa par
 3. Le site sera accessible à `https://votre-compte.github.io/nom-du-depot/`.
 
 Les deux solutions sont gratuites à vie pour ce type de site (aucun serveur/paiement nécessaire).
-
-**Aperçu sur Vercel (sans toucher au domaine elementbylilly.fr)**
-1. Dans ce dossier : `npx vercel` (connexion à son compte Vercel la première fois, puis accepter les réglages proposés : site statique, aucune commande de build).
-2. Vercel donne une adresse `https://…vercel.app` à partager. Le domaine `elementbylilly.fr` n'est **pas** touché tant qu'on ne l'ajoute pas dans les réglages Vercel.
-3. `vercel.json` demande à Google de **ne pas indexer** cet aperçu (en-tête `noindex`), pour ne pas concurrencer le vrai site. Le jour du lancement officiel, supprimer ce bloc `X-Robots-Tag`.
 
 **Tester en local** : `python -m http.server 8791` dans ce dossier, puis ouvrir http://localhost:8791.
 
@@ -48,20 +43,23 @@ Aller sur la page `qrcode.html` du site (lien discret en pied de page). On peut 
 
 ```
 index.html          → Accueil (nouvelle page de couverture)
-boutique.html        → Catalogue complet avec filtres par catégorie
+boutique.html        → Boutique : décorations à poser, panneaux personnalisés, enfant, bijoux
+galerie.html         → Galerie des dessins (générée par outils/generer-galerie.js)
+creations/           → Une fiche par article (générées par outils/generer-fiches.js)
 histoire.html        → Biographie de la marque
-contact.html          → Formulaire de contact
+contact.html, commande.html → Demande de contact / de commande
 qrcode.html           → Générateur de QR code
 css/style.css         → Toute l'identité visuelle
 js/products.js        → Catalogue (généré depuis le site actuel)
 js/i18n.js             → Traductions FR / EN / ES
-js/catalog.js, main.js, contact.js, qrcode-tool.js → comportements du site
+js/catalog.js, main.js, panneaux.js, contact.js, commande.js, qrcode-tool.js → comportements du site
+outils/              → générateurs (fiches, galerie), logo, nettoyage et filigrane des photos
 manifest.json, sw.js  → application mobile installable (PWA)
-assets/img/products/  → 27 photos produits (optimisées, ~1,3 Mo au total)
+assets/img/products/  → photos des articles (avec filigrane ; originaux hors du site, dans ../photos-originales/)
 assets/img/site/      → logo et icônes
 ```
 
-Pour ajouter/modifier un produit plus tard : éditer `js/products.js` (nom, prix, catégorie, éléments, image dans `assets/img/products/`), puis lancer `node outils/versionner.js` et `node outils/generer-fiches.js` : le premier oblige les navigateurs à recharger les fichiers à jour, le second régénère les fiches `creations/*.html` et le `sitemap.xml`.
+Pour ajouter/modifier un produit plus tard : éditer `js/products.js` (nom, prix, catégorie, éléments, image dans `assets/img/products/`), puis lancer `node outils/generer-galerie.js && node outils/versionner.js && node outils/generer-fiches.js` : `versionner` oblige les navigateurs à recharger les fichiers à jour, `generer-fiches` régénère les fiches `creations/*.html` et le `sitemap.xml`.
 
 ## 6. Référencement (SEO)
 
