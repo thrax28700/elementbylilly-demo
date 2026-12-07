@@ -37,6 +37,11 @@ const AVAILABILITY = { vendu: "https://schema.org/SoldOut", reserve: "https://sc
 const quoted = (name) => (name.match(/"([^"]+)"/) || [])[1];
 // Guillemets francais pour l'affichage : Boucles d'oreilles « Bleu de glace »
 const nice = (name) => name.replace(/"([^"]+)"/, "« $1 »");
+// Titre affiche : le nom entre guillemets passe a la ligne (Mandala / « Rose des vents »)
+const titleHTML = (name) => {
+  const m = nice(name).match(/^(.*?)\s*(«[^»]+»)\s*$/);
+  return m && m[1] ? `${esc(m[1])}<br><span class="name-quote">${esc(m[2])}</span>` : esc(nice(name));
+};
 
 // Description courte pour Google : le texte d'Émilie s'il existe (coupé proprement), sinon un texte généré
 function summary(p){
@@ -81,7 +86,7 @@ function card(p){
         <div class="product-card${p.status ? " is-" + p.status : ""}">
           <a class="product-media" href="${url(p)}"><img src="${p.image}" alt="${esc(nice(p.name) + ", " + CAT[p.category].alt)}" loading="lazy">${p.status ? `<span class="product-badge badge-${p.status}" data-i18n="status.${p.status}">${STATUS[p.status]}</span>` : ""}</a>
           <span class="product-cat">${CAT[p.category].label}</span>
-          <h3 class="product-title"><a href="${url(p)}">${esc(nice(p.name))}</a></h3>
+          <h3 class="product-title"><a href="${url(p)}">${titleHTML(p.name)}</a></h3>
           <div class="product-price">${priceHTML(p)}</div>
         </div>`;
 }
@@ -181,7 +186,7 @@ function page(p){
       </div>
       <div class="pp-body">
         <span class="product-cat" data-i18n="cat.${p.category}">${CAT[p.category].label}</span>
-        <h1 class="pp-title">${esc(nice(p.name))}</h1>
+        <h1 class="pp-title">${titleHTML(p.name)}</h1>
         <div class="pp-price"><span data-pp-price>${isArt(p) ? price(p.price) : priceHTML(p)}</span>${p.status ? ` <span class="product-badge badge-${p.status}" data-i18n="status.${p.status}">${STATUS[p.status]}</span>` : ""}</div>
         <div class="pp-desc">${richText(paragraphs)}</div>
         <ul class="pp-facts">

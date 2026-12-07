@@ -2,6 +2,14 @@
 
 function escHTML(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
+// Titre d'une piece : le nom entre guillemets passe a la ligne, sans etre coupe
+//   Mandala
+//   « Rose des vents »
+function nameHTML(name){
+  const m = String(name).match(/^(.*?)\s*(«[^»]+»)\s*$/);
+  return m && m[1] ? `${escHTML(m[1])}<br><span class="name-quote">${escHTML(m[2])}</span>` : escHTML(name);
+}
+
 function formatPrice(n){
   const lang = getCurrentLang();
   return new Intl.NumberFormat(lang === "en" ? "en-IE" : lang === "es" ? "es-ES" : "fr-FR", { style: "currency", currency: "EUR" }).format(n);
@@ -266,7 +274,7 @@ function productCardHTML(p){
         </button>`}
       </div>
       <span class="product-cat" data-i18n="cat.${p.category}">${t('cat.' + p.category)}</span>
-      <h3 class="product-title"><a href="${productUrl(p)}">${p.name}</a></h3>
+      <h3 class="product-title"><a href="${productUrl(p)}">${nameHTML(p.name)}</a></h3>
       <div class="product-price">${priceText(p)}</div>
     </div>
   `;
@@ -324,7 +332,7 @@ function openQuickView(id){
   overlay.querySelector(".modal-media img").alt = productAlt(p);
   overlay.querySelector("[data-modal-page]").href = productUrl(p);
   overlay.querySelector(".product-cat").textContent = t("cat." + p.category);
-  overlay.querySelector(".modal-body .product-title").textContent = p.name;
+  overlay.querySelector(".modal-body .product-title").innerHTML = nameHTML(p.name);
   overlay.querySelector(".modal-price").textContent = priceText(p);
   const addBtn = overlay.querySelector("[data-modal-add]");
   if (p.price == null) {
@@ -499,7 +507,7 @@ function injectProductListSchema(){
 /* ---------- Boutique : parties presentees en grand (photos, points cles, actions) ---------- */
 const FEATURES = {
   panneaux: { points: 4, extra: ["dim"], note: true, prices: true, actions: [{ key: "feature.panneaux.cta", primary: true }] },
-  enfant: { points: 4, actions: [{ key: "feature.enfant.cta", primary: true }, { key: "feature.enfant.cta2", href: "contact.html" }] },
+  enfant: { points: 4, extra: ["dim"], actions: [{ key: "feature.enfant.cta", primary: true }, { key: "feature.enfant.cta2", href: "contact.html" }] },
 };
 function featureHTML(cat, items){
   const f = FEATURES[cat];

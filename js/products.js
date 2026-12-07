@@ -299,15 +299,16 @@ const PRODUCTS = [
       "assets/img/products/portique-d-eveil-1.jpg",
       "assets/img/products/portique-d-eveil-2.jpg"
     ],
+    "dimensions": "H 50 cm × L 60 cm",
     "elements": [
       "terre",
       "air"
     ],
     "description": [
-      "Un portique d'éveil pour bébé, en bois naturel aux pieds teintés de rose poudré. Quatre suspensions de perles en bois et de pompons de feutrine aux tons orange, moutarde et crème accompagnent de petits animaux en bois : oiseau, éléphant, cheval à bascule et ourson.",
+      "Un portique d'éveil pour bébé, en bois naturel aux pieds teintés de rose poudré. Quatre suspensions de perles en bois et de pompons de feutrine et/ou de laine aux tons orange, moutarde et crème accompagnent de petits animaux en bois : oiseau, éléphant, cheval à bascule et ourson.",
       "Une pièce douce et naturelle, pensée pour éveiller la curiosité des tout-petits et décorer joliment leur chambre.",
       "Matériaux :",
-      "- Bois, perles en bois, pompons de feutrine",
+      "- Bois, perles en bois, pompons de feutrine et/ou de laine",
       "- Couleurs personnalisables sur demande"
     ]
   },
@@ -393,7 +394,7 @@ const PRODUCTS = [
       "assets/img/products/eucalyptus-1.jpg",
       "assets/img/products/eucalyptus-2.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "terre",
       "air"
@@ -418,13 +419,13 @@ const PRODUCTS = [
       "assets/img/products/mandala-ocean-de-perles-3.jpg",
       "assets/img/products/mandala-ocean-de-perles-4.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "eau"
     ],
     "description": [
       "Pièce unique artisanale.",
-      "Un grand mandala aux bleus profonds, construit autour d'un cœur de galets bleus et d'une étoile à huit branches. Des fleurs ocre, des cercles remplis de bulles et des rayons de perles qui s'échappent sur le papier blanc.",
+      "Un grand mandala aux bleus profonds, construit autour d'un cœur de galets bleus et d'une étoile à six branches. Des fleurs ocre, des cercles remplis de bulles et des rayons de perles qui s'échappent sur le papier blanc.",
       "Chaque bulle reçoit son petit reflet blanc : le dessin semble mouillé, comme une poignée de perles sorties de l'eau.",
       "Technique : feutres à alcool et encre noire."
     ]
@@ -442,7 +443,7 @@ const PRODUCTS = [
       "assets/img/products/mandala-rose-des-vents-3.jpg",
       "assets/img/products/mandala-rose-des-vents-4.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "eau",
       "air"
@@ -451,7 +452,7 @@ const PRODUCTS = [
       "Pièce unique artisanale.",
       "Au centre, une rose des vents bleu nuit ; autour, des vagues qui s'enroulent, des bulles et des plumes turquoise, dans un écrin bronze et doré.",
       "Le cadre dessiné reprend les mêmes éventails bleus et dorés : un hommage aux voyages en mer et à l'élément Eau.",
-      "Technique : feutres à alcool, encre et touches métallisées."
+      "Technique : feutres à alcool et encre."
     ]
   },
   {
@@ -467,7 +468,7 @@ const PRODUCTS = [
       "assets/img/products/mandala-fleur-de-vie-3.jpg",
       "assets/img/products/mandala-fleur-de-vie-4.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "terre",
       "feu"
@@ -491,7 +492,7 @@ const PRODUCTS = [
       "assets/img/products/mandala-soleil-turquoise-2.jpg",
       "assets/img/products/mandala-soleil-turquoise-3.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "feu",
       "eau"
@@ -516,7 +517,7 @@ const PRODUCTS = [
       "assets/img/products/mandala-spirale-de-terre-3.jpg",
       "assets/img/products/mandala-spirale-de-terre-4.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "terre"
     ],
@@ -538,7 +539,7 @@ const PRODUCTS = [
       "assets/img/products/mandala-noir-et-or-1.jpg",
       "assets/img/products/mandala-noir-et-or-2.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "ether",
       "feu"
@@ -561,7 +562,7 @@ const PRODUCTS = [
       "assets/img/products/mandala-jardin-d-ete-1.jpg",
       "assets/img/products/mandala-jardin-d-ete-2.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "terre",
       "air"
@@ -584,13 +585,14 @@ const PRODUCTS = [
       "assets/img/products/elephant-fleur-de-vie-1.jpg",
       "assets/img/products/elephant-fleur-de-vie-2.jpg"
     ],
+    "dimensions": "format A3",
     "elements": [
       "terre",
       "ether"
     ],
     "description": [
       "Pièce unique artisanale.",
-      "Un éléphant majestueux, entièrement paré de motifs : fleurs dorées, frises rouges, damiers et rosaces. Derrière lui, une fleur de vie turquoise et jaune cerclée de rouge, comme un soleil.",
+      "Un éléphant majestueux, entièrement paré de motifs : fleurs dorées, frises rouges, damiers et rosaces. Derrière lui, une fleur de vie turquoise et or cerclée de rouge, comme un soleil.",
       "Symbole de sagesse et de force tranquille.",
       "Technique : feutres à alcool et encre noire."
     ]
@@ -606,7 +608,7 @@ const PRODUCTS = [
       "assets/img/products/elephant-de-fete-1.jpg",
       "assets/img/products/elephant-de-fete-2.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "terre",
       "feu"
@@ -629,7 +631,7 @@ const PRODUCTS = [
       "assets/img/products/paon-1.jpg",
       "assets/img/products/paon-2.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "air",
       "ether"
@@ -652,7 +654,7 @@ const PRODUCTS = [
       "assets/img/products/corbeau-1.jpg",
       "assets/img/products/corbeau-2.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "air",
       "ether"
@@ -674,7 +676,7 @@ const PRODUCTS = [
     "gallery": [
       "assets/img/products/femme-aux-fleurs-1.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "ether",
       "terre"
@@ -700,7 +702,7 @@ const PRODUCTS = [
       "assets/img/products/france-4.jpg",
       "assets/img/products/france-5.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "terre",
       "feu"
@@ -726,7 +728,7 @@ const PRODUCTS = [
       "assets/img/products/italie-4.jpg",
       "assets/img/products/italie-5.jpg"
     ],
-    "dimensions": "format A4",
+    "dimensions": "format A3",
     "elements": [
       "terre",
       "feu"

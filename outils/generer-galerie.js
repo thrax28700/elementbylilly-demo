@@ -14,6 +14,10 @@ const catalog = fs.readFileSync(path.join(ROOT, "js/products.js"), "utf8");
 const { PRODUCTS } = new Function(catalog + "; return { PRODUCTS };")();
 const euro = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
 const nice = (name) => name.replace(/"([^"]+)"/, "« $1 »");
+const titleHTML = (title) => {
+  const m = title.match(/^(.*?)\s*(«[^»]+»)\s*$/);
+  return m && m[1] ? `${esc(m[1])}<br><span class="name-quote">${esc(m[2])}</span>` : esc(title);
+};
 const toWork = (p) => {
   const technique = (p.description.find(t => /^Technique :/.test(t)) || "").replace(/^Technique :\s*/, "").replace(/\.$/, "");
   return {
@@ -63,7 +67,7 @@ function work(w){
             <button type="button" class="gal-thumb${i ? "" : " is-active"}" data-gal-thumb="${src}" aria-label="Photo ${i + 1} sur ${photos.length}"><img src="${src}" alt="" loading="lazy"></button>`).join("")}
           </div>` : ""}
           <div class="gal-body">
-            <h3>${esc(w.title)}</h3>${p ? `
+            <h3>${titleHTML(w.title)}</h3>${p ? `
             <div class="gal-price">À partir de ${euro(p.price)}${p.status ? ` <span class="product-badge badge-${p.status}" data-i18n="status.${p.status}">${STATUS[p.status]}</span>` : ""}</div>` : ""}
             ${w.text.map(t => `<p>${esc(t)}</p>`).join("\n            ")}
             <ul class="gal-details">${w.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
