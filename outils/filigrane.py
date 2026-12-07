@@ -2,8 +2,9 @@
 # fin, gris clair et transparent, en travers du milieu de l'image (comme sur les photos d'Emilie).
 #
 # Les photos ORIGINALES (sans filigrane) sont gardees HORS du site, dans ../photos-originales/products/
-# (jamais publiees). Le script repart toujours de ces originaux : on peut le relancer sans empiler les filigranes.
-#   python outils/filigrane.py              -> toutes les photos (sauf celles qui ont deja la marque d'Emilie)
+# (jamais publiees) ; outils/nettoyer-photos.py en tire ../photos-originales/propres/ (anciennes marques effacees).
+# Le script repart toujours de ces photos : on peut le relancer sans empiler les filigranes.
+#   python outils/nettoyer-photos.py && python outils/filigrane.py   -> toutes les photos
 #   python outils/filigrane.py nom.jpg ...  -> seulement ces photos (ex. apres en avoir ajoute de nouvelles)
 import os, sys, shutil
 from PIL import Image, ImageDraw, ImageFont, ImageStat
@@ -11,10 +12,11 @@ from PIL import Image, ImageDraw, ImageFont, ImageStat
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHOTOS = os.path.join(ROOT, "assets", "img", "products")
 ORIG = os.path.join(os.path.dirname(ROOT), "photos-originales", "products")
+CLEAN = os.path.join(os.path.dirname(ROOT), "photos-originales", "propres")
 
-# Photos qui portent deja la marque d'Emilie : on n'y touche pas
-SKIP_PREFIX = ("boucles-d-oreilles-",)
-SKIP_FILES = {"insouciance-1.jpg", "intuition-1.jpg", "resilience-1.jpg"}
+# Photos dont l'ancien texte « ELEMENT by Lilly » traverse le dessin et ne peut pas etre efface proprement :
+# on les laisse telles quelles (pas de double marque) en attendant les photos d'origine d'Emilie.
+SANS_FILIGRANE = {"femme-aux-fleurs-1.jpg", "insouciance-1.jpg", "intuition-1.jpg", "resilience-1.jpg"}
 
 TEXT = "ELEMENTBYLILLY"
 FONT = "C:/Windows/Fonts/segoeuil.ttf"   # Segoe UI Light : trait fin
@@ -51,12 +53,13 @@ def main():
     names = sys.argv[1:] or sorted(f for f in os.listdir(PHOTOS) if f.lower().endswith(".jpg"))
     done = 0
     for name in names:
-        if name.startswith(SKIP_PREFIX) or name in SKIP_FILES:
-            continue
-        photo, orig = os.path.join(PHOTOS, name), os.path.join(ORIG, name)
+        photo, orig, clean = os.path.join(PHOTOS, name), os.path.join(ORIG, name), os.path.join(CLEAN, name)
         if not os.path.exists(orig):
             shutil.copy2(photo, orig)       # premiere fois : on met l'original a l'abri
-        watermark(orig, photo)
+        if name in SANS_FILIGRANE:
+            shutil.copy2(orig, photo)
+            continue
+        watermark(clean if os.path.exists(clean) else orig, photo)
         done += 1
     print(f"{done} photos avec filigrane (originaux dans {ORIG})")
 
