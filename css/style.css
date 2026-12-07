@@ -1165,13 +1165,13 @@ p{ line-height:1.8; }
 
 /* ---------- Logo du hero : double anneau dore et reflet de lumiere ---------- */
 .ehero-portal::before{ display:none; }
-.ehero-logo{ width:86%; }
+.ehero-logo{ width:97%; } /* anneaux agrandis : le mot « Element » garde sa taille a l'ecran */
 .ehero-logo img{ display:block; width:100%; height:auto; }
 /* Un reflet passe lentement sur le metal, uniquement sur les parties dorees du logo */
 .ehero-shine{
   position:absolute; inset:0; pointer-events:none;
-  -webkit-mask:url(../assets/img/site/logo-hero.png) center/100% 100% no-repeat;
-  mask:url(../assets/img/site/logo-hero.png) center/100% 100% no-repeat;
+  -webkit-mask:url(../assets/img/site/logo-hero.png?v=2) center/100% 100% no-repeat;
+  mask:url(../assets/img/site/logo-hero.png?v=2) center/100% 100% no-repeat;
   background:linear-gradient(115deg, transparent 38%, rgba(255,248,225,.75) 48%, rgba(255,255,255,.95) 50%, rgba(255,248,225,.75) 52%, transparent 62%) no-repeat;
   background-size:300% 100%; background-position:150% 0;
   mix-blend-mode:screen; animation:logoShine 7s ease-in-out infinite 1.5s;
@@ -1336,3 +1336,16 @@ p{ line-height:1.8; }
 .mobile-nav a[data-highlight]{ color:var(--terre); }
 .mobile-nav a[data-highlight]::before{ content:"✦ "; font-size:.7em; vertical-align:.2em; color:var(--terracotta); }
 @media (prefers-reduced-motion: reduce){ .main-nav a[data-highlight]::after{ animation:none; display:none; } }
+
+/* ---------- Logo du hero : les cinq elements tournent entre les deux anneaux ---------- */
+.logo-ring{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.logo-ring-spin{ transform-box:view-box; transform-origin:50% 50%; animation:spin 80s linear infinite; }
+.logo-ring text{ font-family:var(--font-script); font-size:43px; letter-spacing:.03em; fill:url(#ehero-gold); opacity:.92; filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)); transition:opacity 1.2s ease, filter 1.2s ease; }
+.logo-ring .ring-star{ font-family:var(--font-serif); font-size:16px; opacity:.6; }
+/* L'element mis en avant dans le hero s'illumine aussi dans l'anneau */
+.ehero[data-mode="eau"] .ring-eau,
+.ehero[data-mode="terre"] .ring-terre,
+.ehero[data-mode="feu"] .ring-feu,
+.ehero[data-mode="air"] .ring-air,
+.ehero[data-mode="ether"] .ring-ether{ opacity:1; filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 0 8px rgba(255,226,160,.95)); }
+@media (prefers-reduced-motion: reduce){ .logo-ring-spin{ animation:none; } }
