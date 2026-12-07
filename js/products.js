@@ -266,7 +266,7 @@ const PRODUCTS = [
     "category": "panneaux",
     "custom": "panneau",
     "name": "Panneau indicateur personnalisé",
-    "price": 40,
+    "price": 15,
     "image": "assets/img/products/panneau-personnalise-1.jpg",
     "gallery": [
       "assets/img/products/panneau-personnalise-1.jpg",
@@ -282,11 +282,10 @@ const PRODUCTS = [
       "Composez votre panneau :",
       "- De 1 à 6 planches",
       "- Un texte, une couleur et le sens de la flèche pour chaque planche",
-      "- Un logo ou un dessin en option, offert",
-      "Tarif dégressif :",
-      "- 1re planche : 40 €",
-      "- Chaque planche ajoutée coûte 2 € de moins que la précédente : 38 €, 36 €, 34 €, 32 €, 30 €",
-      "Émilie vous recontacte pour valider le visuel avant de peindre."
+      "Tarifs :",
+      "- 15 € la planche, sans vernis et sans logo",
+      "- Vernis en option : +2 € par planche",
+      "- Logo ou dessin en option : +5 € par planche"
     ]
   },
   {

@@ -10,7 +10,7 @@ function formatPrice(n){
 // Adresse de la fiche detaillee d'une creation (pages generees par outils/generer-fiches.js)
 function productUrl(p){ return p.page || ("creations/" + p.id.replace(/-1$/, "") + ".html"); }
 
-// Prix affiche : « Prix sur demande », « A partir de 40 € » (piece a personnaliser) ou le prix
+// Prix affiche : « Prix sur demande », « A partir de 15 € » (piece a personnaliser) ou le prix
 function priceText(p){
   if (p.price == null) return t("price.ask");
   if (p.custom || hasFrames(p)) return t("price.from").replace("{p}", formatPrice(p.price));
@@ -22,13 +22,10 @@ const FRAMES = { sans: 0, bois: 5, alu: 15 };
 function hasFrames(p){ return !!p && p.category === "illustrations"; }
 
 /* ---------- Panneaux personnalises ---------- */
-// 1re planche 40 €, chaque planche ajoutee coute 2 € de moins que la precedente (38, 36...), 6 planches au plus.
-const PANNEAU = { first: 40, step: 2, max: 6 };
-function panneauPrice(n){
-  let total = 0;
-  for (let k = 0; k < n; k++) total += PANNEAU.first - PANNEAU.step * k;
-  return total;
-}
+// 15 € la planche (sans vernis, sans logo) ; en option sur chaque planche : vernis +2 €, logo ou dessin +5 €. 6 planches au plus.
+const PANNEAU = { plank: 15, vernis: 2, logo: 5, max: 6 };
+function plankPrice(pl){ return PANNEAU.plank + (pl.vernis ? PANNEAU.vernis : 0) + (pl.logo ? PANNEAU.logo : 0); }
+function panneauPrice(planks){ return planks.reduce((sum, pl) => sum + plankPrice(pl), 0); }
 // Couleurs proposees pour les planches (les noms sont dans i18n.js : col.bleu, col.sable...)
 const PANNEAU_COLORS = {
   "bleu": "#1f5fbf", "bleu-cyan": "#00a8c6", "bleu-ciel": "#8ccfee", "bleu-nuit": "#1b2a4a",
@@ -44,7 +41,7 @@ function inkOn(hex){
 }
 // Articles avec options gardes dans le panier :
 //   illustration encadree : { uid, type:"oeuvre", id, frame }
-//   panneau compose       : { uid, type:"panneau", planks:[{text,color,dir}], logo }
+//   panneau compose       : { uid, type:"panneau", planks:[{text,color,dir,vernis,logo,logoText}] }
 function customItem(e){
   if (e && e.type === "oeuvre") {
     const art = PRODUCTS.find(p => p.id === e.id);
@@ -58,8 +55,14 @@ function customItem(e){
   return {
     id: e.uid, uid: e.uid, category: base.category, page: productUrl(base), image: base.image,
     name: n > 1 ? t("pan.name").replace("{n}", n) : t("pan.name1"),
-    price: panneauPrice(n),
-    details: e.planks.map(pl => `${pl.text} · ${t("col." + pl.color)}${pl.dir ? " · " + (pl.dir === "left" ? "← " + t("pan.dir.left") : t("pan.dir.right") + " →") : ""}`).concat(e.logo ? [t("pan.logo.short") + " : " + e.logo] : [])
+    price: panneauPrice(e.planks),
+    details: e.planks.map(pl => [
+      pl.text,
+      t("col." + pl.color),
+      pl.dir === "left" ? "← " + t("pan.dir.left") : t("pan.dir.right") + " →",
+      pl.vernis ? t("pan.vernis.short") : "",
+      pl.logo ? t("pan.logo.short") + (pl.logoText ? " : " + pl.logoText : "") : ""
+    ].filter(Boolean).join(" · "))
   };
 }
 
@@ -495,7 +498,7 @@ function injectProductListSchema(){
 
 /* ---------- Boutique : parties presentees en grand (photos, points cles, actions) ---------- */
 const FEATURES = {
-  panneaux: { points: 4, ladder: true, actions: [{ key: "feature.panneaux.cta", primary: true }] },
+  panneaux: { points: 4, prices: true, actions: [{ key: "feature.panneaux.cta", primary: true }] },
   enfant: { points: 4, actions: [{ key: "feature.enfant.cta", primary: true }, { key: "feature.enfant.cta2", href: "contact.html" }] },
 };
 function featureHTML(cat, items){
@@ -504,11 +507,13 @@ function featureHTML(cat, items){
   const photos = items.flatMap(p => (p.gallery || [p.image]).map(src => ({ src, p }))).slice(0, 3);
   const points = Array.from({ length: f.points }, (_, i) => `
         <li><span class="ms" aria-hidden="true">check_circle</span><span>${t(`feature.${cat}.${i + 1}`)}</span></li>`).join("");
-  const ladder = f.ladder ? `
+  const ladder = f.prices ? `
       <div class="feature-ladder">
         <span class="feature-ladder-label">${t("feature.ladder")}</span>
-        <ol>${Array.from({ length: PANNEAU.max }, (_, i) => `
-          <li><small>${i ? t("feature.planks").replace("{n}", i + 1) : t("feature.plank1")}</small><strong>${formatPrice(panneauPrice(i + 1))}</strong></li>`).join("")}
+        <ol class="feature-prices">
+          <li><small>${t("feature.plank1")}</small><strong>${formatPrice(PANNEAU.plank)}</strong></li>
+          <li><small>${t("pan.vernis.short")}</small><strong>+${formatPrice(PANNEAU.vernis)}</strong></li>
+          <li><small>${t("pan.logo.short")}</small><strong>+${formatPrice(PANNEAU.logo)}</strong></li>
         </ol>
       </div>` : "";
   const actions = f.actions.map(a => `<a class="btn ${a.primary ? "btn-primary" : "btn-outline"}" href="${a.href || productUrl(main)}">${t(a.key)}</a>`).join("");

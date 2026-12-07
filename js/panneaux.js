@@ -1,14 +1,14 @@
 // ELEMENT by Lilly — configurateur des panneaux personnalises (fiche « Panneau indicateur personnalise »).
-// Le client choisit 1 a 6 planches, un texte et une couleur par planche, et un logo en option (offert).
-// Les prix et les couleurs sont regles dans js/catalog.js (PANNEAU, PANNEAU_COLORS).
+// Le client choisit 1 a 6 planches ; pour chacune : texte, couleur, sens de la fleche,
+// et en option le vernis (+2 €) et un logo ou dessin (+5 €). Prix et couleurs : js/catalog.js (PANNEAU, PANNEAU_COLORS).
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.querySelector("[data-panneau-config]");
   if (!root) return;
 
   const DEFAULTS = ["bleu", "sable", "bleu-ciel", "vert", "rouge", "jaune"];
-  const state = { planks: [{ text: "", color: DEFAULTS[0], dir: "right" }], logo: false, logoText: "" };
+  const newPlank = (i) => ({ text: "", color: DEFAULTS[i % DEFAULTS.length], dir: i % 2 ? "left" : "right", vernis: false, logo: false, logoText: "" });
+  const state = { planks: [newPlank(0)] };
   // Par defaut les fleches alternent, comme sur un vrai poteau ; le client peut changer chaque planche
-  const nextDir = (i) => (i % 2 ? "left" : "right");
 
   const colorDots = (i, current) => Object.entries(PANNEAU_COLORS).map(([key, hex]) => `
       <label class="pan-dot" title="${t("col." + key)}">
@@ -36,6 +36,13 @@ document.addEventListener("DOMContentLoaded", () => {
             <label class="pan-dir"><input type="radio" name="pan-dir-${i}" value="${d}"${d === pl.dir ? " checked" : ""}><span>${d === "left" ? "← " + t("pan.dir.left") : t("pan.dir.right") + " →"}</span></label>`).join("")}
           </div>
         </div>
+        <div class="pan-field">
+          <div class="pan-options">
+            <label><input type="checkbox" data-opt="vernis"${pl.vernis ? " checked" : ""}> ${t("pan.vernis")}</label>
+            <label><input type="checkbox" data-opt="logo"${pl.logo ? " checked" : ""}> ${t("pan.logo")}</label>
+          </div>
+          <textarea class="pan-logo-text" rows="2" maxlength="200" placeholder="${t("pan.logo.ph")}" data-logo-text${pl.logo ? "" : " hidden"}>${escHTML(pl.logoText)}</textarea>
+        </div>
       </fieldset>`;
   }
 
@@ -57,11 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="pan-boards" data-boards></div>
       </div>
       <div class="pan-planks">${state.planks.map(plankFields).join("")}</div>
-      <label class="pan-logo-toggle">
-        <input type="checkbox" data-logo${state.logo ? " checked" : ""}> ${t("pan.logo")}
-      </label>
-      <textarea class="pan-logo-text" rows="2" maxlength="200" placeholder="${t("pan.logo.ph")}" data-logo-text${state.logo ? "" : " hidden"}>${escHTML(state.logoText)}</textarea>
-      <div class="pan-total"><span>${t("pan.total")}</span><strong data-total>${formatPrice(panneauPrice(n))}</strong></div>
+      <div class="pan-total"><span>${t("pan.total")}</span><strong data-total>${formatPrice(panneauPrice(state.planks))}</strong></div>
       <button type="button" class="btn btn-primary pan-add" data-pan-add>${t("pan.add")}</button>
       <p class="pan-msg" role="status" data-pan-msg></p>
       <p class="modal-note">${t("product.note")}</p>`;
@@ -89,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
     root.querySelectorAll("[data-step]").forEach(btn => btn.addEventListener("click", () => {
       const step = Number(btn.getAttribute("data-step"));
       if (step > 0 && state.planks.length < PANNEAU.max) {
-        state.planks.push({ text: "", color: DEFAULTS[state.planks.length % DEFAULTS.length], dir: nextDir(state.planks.length) });
+        state.planks.push(newPlank(state.planks.length));
       } else if (step < 0 && state.planks.length > 1) {
         state.planks.pop();
       }
@@ -107,20 +110,19 @@ document.addEventListener("DOMContentLoaded", () => {
         state.planks[i].dir = radio.value;
         drawBoards();
       }));
+      const logoText = field.querySelector("[data-logo-text]");
+      field.querySelectorAll("[data-opt]").forEach(box => box.addEventListener("change", () => {
+        state.planks[i][box.getAttribute("data-opt")] = box.checked;
+        if (box.getAttribute("data-opt") === "logo") { logoText.hidden = !box.checked; if (box.checked) logoText.focus(); }
+        root.querySelector("[data-total]").textContent = formatPrice(panneauPrice(state.planks));
+      }));
+      logoText.addEventListener("input", () => { state.planks[i].logoText = logoText.value; });
       field.querySelectorAll(`input[name="pan-color-${i}"]`).forEach(radio => radio.addEventListener("change", () => {
         state.planks[i].color = radio.value;
         field.querySelector("[data-color-name]").textContent = t("col." + radio.value);
         drawBoards();
       }));
     });
-    const logoText = root.querySelector("[data-logo-text]");
-    root.querySelector("[data-logo]").addEventListener("change", (e) => {
-      state.logo = e.target.checked;
-      logoText.hidden = !state.logo;
-      if (state.logo) logoText.focus();
-    });
-    logoText.addEventListener("input", () => { state.logoText = logoText.value; });
-
     root.querySelector("[data-pan-add]").addEventListener("click", () => {
       const msg = root.querySelector("[data-pan-msg]");
       const missing = state.planks.findIndex(pl => !pl.text.trim());
@@ -133,8 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
       addCustomToSelection({
         uid: "pan-" + Date.now(),
         type: "panneau",
-        planks: state.planks.map(pl => ({ text: pl.text.trim(), color: pl.color, dir: pl.dir })),
-        logo: state.logo ? state.logoText.trim() : ""
+        planks: state.planks.map(pl => ({ text: pl.text.trim(), color: pl.color, dir: pl.dir, vernis: pl.vernis, logo: pl.logo, logoText: pl.logo ? pl.logoText.trim() : "" }))
       });
       msg.textContent = t("pan.added");
       msg.classList.remove("is-error");

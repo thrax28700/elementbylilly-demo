@@ -1305,11 +1305,16 @@ p{ line-height:1.8; }
 .feature-ladder li{ display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 4px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--bg-card); text-align:center; }
 .feature-ladder small{ font-size:.7rem; color:var(--text-soft); white-space:nowrap; }
 .feature-ladder strong{ font-size:.88rem; font-weight:500; }
+.feature-ladder ol.feature-prices{ grid-template-columns:repeat(3, 1fr); }
+.feature-ladder .feature-prices strong{ font-size:1.05rem; }
+.pan-options{ display:flex; flex-wrap:wrap; gap:8px 18px; }
+.pan-options label{ display:flex; align-items:center; gap:8px; cursor:pointer; font-size:.92rem; }
+.pan-options input{ width:17px; height:17px; accent-color:var(--terre); }
+.pan-plank .pan-logo-text{ margin-top:4px; }
 .feature-actions{ display:flex; flex-wrap:wrap; gap:12px; }
 @media (max-width: 980px){
   .shop-feature{ grid-template-columns:1fr; gap:32px; padding:0 8px; }
   .feature-body{ padding:26px 22px; }
-  .feature-ladder ol{ grid-template-columns:repeat(3, 1fr); }
 }
 @media (max-width: 560px){
   .feature-img-1{ margin-top:36px; }

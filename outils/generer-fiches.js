@@ -26,7 +26,7 @@ const url = (p) => `creations/${slug(p)}.html`;
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const price = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
 const STATUS = { vendu: "Vendu", reserve: "Réservé" };
-// Prix affiche : « Prix sur demande », « À partir de 40 € » (piece a personnaliser) ou le prix
+// Prix affiche : « Prix sur demande », « À partir de 15 € » (piece a personnaliser) ou le prix
 const priceHTML = (p) => p.price == null ? `<span data-i18n="price.ask">Prix sur demande</span>`
   : p.custom || isArt(p) ? `À partir de ${price(p.price)}` : price(p.price);
 // Illustrations : encadrement au choix, presentees dans la galerie plutot que dans la boutique
@@ -110,7 +110,7 @@ function page(p){
           "url": pageUrl,
           "priceCurrency": "EUR",
           "lowPrice": p.price.toFixed(2),
-          "highPrice": "210.00",
+          "highPrice": "132.00",
           "availability": "https://schema.org/MadeToOrder",
           "seller": { "@type": "Organization", "name": "ELEMENT by Lilly", "url": BASE }
         } : {
