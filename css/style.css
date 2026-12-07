@@ -1170,8 +1170,8 @@ p{ line-height:1.8; }
 /* Un reflet passe lentement sur le metal, uniquement sur les parties dorees du logo */
 .ehero-shine{
   position:absolute; inset:0; pointer-events:none;
-  -webkit-mask:url(../assets/img/site/logo-hero.png?v=3) center/100% 100% no-repeat;
-  mask:url(../assets/img/site/logo-hero.png?v=3) center/100% 100% no-repeat;
+  -webkit-mask:url(../assets/img/site/logo-hero.png?v=4) center/100% 100% no-repeat;
+  mask:url(../assets/img/site/logo-hero.png?v=4) center/100% 100% no-repeat;
   background:linear-gradient(115deg, transparent 38%, rgba(255,248,225,.75) 48%, rgba(255,255,255,.95) 50%, rgba(255,248,225,.75) 52%, transparent 62%) no-repeat;
   background-size:300% 100%; background-position:150% 0;
   mix-blend-mode:screen; animation:logoShine 7s ease-in-out infinite 1.5s;

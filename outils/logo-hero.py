@@ -10,7 +10,7 @@ W, H = im.size
 S = 4  # sur-echantillonnage pour un trait lisse
 cx, cy, rx, ry = 366.5, 350.5, 354.5, 338.5
 RING_SCALE = 1.2       # grand anneau agrandi par rapport a l'original
-INNER = 1.087          # anneau fin, en fraction du grand anneau d'origine (juste a l'exterieur des elements)
+INNER = 1.13           # anneau fin, en fraction du grand anneau d'origine (juste a l'exterieur des elements)
 THICK = 4.2
 
 # Separer le grand anneau et le mot « Element »
