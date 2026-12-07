@@ -1,6 +1,6 @@
 # Logo du hero : double anneau dore (epais dehors, fin dedans) + eclairage metallique.
-# Le mot « Element » garde sa taille ; les anneaux sont agrandis pour laisser, entre eux, la place
-# aux cinq elements qui tournent (texte ajoute en SVG dans index.html, voir .logo-ring).
+# Le mot « Element » garde sa taille ; les deux anneaux (fin dedans, epais dehors) sont agrandis et passent
+# tous les deux A L'EXTERIEUR des cinq elements qui tournent autour du mot (texte SVG dans index.html, voir .logo-ring).
 # Usage : python outils/logo-hero.py <logo d'origine a un anneau.png> assets/img/site/logo-hero.png
 import sys, numpy as np
 from PIL import Image, ImageDraw
@@ -9,8 +9,8 @@ im = Image.open(src).convert("RGBA")
 W, H = im.size
 S = 4  # sur-echantillonnage pour un trait lisse
 cx, cy, rx, ry = 366.5, 350.5, 354.5, 338.5
-RING_SCALE = 1.13      # grand anneau agrandi par rapport a l'original
-INNER = 0.89           # anneau fin, en fraction du grand anneau d'origine (juste autour du mot)
+RING_SCALE = 1.2       # grand anneau agrandi par rapport a l'original
+INNER = 1.087          # anneau fin, en fraction du grand anneau d'origine (juste a l'exterieur des elements)
 THICK = 4.2
 
 # Separer le grand anneau et le mot « Element »
