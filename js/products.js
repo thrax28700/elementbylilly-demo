@@ -267,6 +267,7 @@ const PRODUCTS = [
     "custom": "panneau",
     "name": "Panneau indicateur personnalisé",
     "price": 15,
+    "dimensions": "40 cm × 6 cm par planche",
     "image": "assets/img/products/panneau-personnalise-1.jpg",
     "gallery": [
       "assets/img/products/panneau-personnalise-1.jpg",

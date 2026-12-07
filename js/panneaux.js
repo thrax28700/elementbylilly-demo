@@ -67,6 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="pan-total"><span>${t("pan.total")}</span><strong data-total>${formatPrice(panneauPrice(state.planks))}</strong></div>
       <button type="button" class="btn btn-primary pan-add" data-pan-add>${t("pan.add")}</button>
       <p class="pan-msg" role="status" data-pan-msg></p>
+      <p class="pan-note">${t("pan.note")}</p>
       <p class="modal-note">${t("product.note")}</p>`;
     drawBoards();
     wire();

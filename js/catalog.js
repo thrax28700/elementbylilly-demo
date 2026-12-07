@@ -498,7 +498,7 @@ function injectProductListSchema(){
 
 /* ---------- Boutique : parties presentees en grand (photos, points cles, actions) ---------- */
 const FEATURES = {
-  panneaux: { points: 4, prices: true, actions: [{ key: "feature.panneaux.cta", primary: true }] },
+  panneaux: { points: 4, extra: ["dim"], note: true, prices: true, actions: [{ key: "feature.panneaux.cta", primary: true }] },
   enfant: { points: 4, actions: [{ key: "feature.enfant.cta", primary: true }, { key: "feature.enfant.cta2", href: "contact.html" }] },
 };
 function featureHTML(cat, items){
@@ -506,7 +506,9 @@ function featureHTML(cat, items){
   const main = items[0];
   const photos = items.flatMap(p => (p.gallery || [p.image]).map(src => ({ src, p }))).slice(0, 3);
   const points = Array.from({ length: f.points }, (_, i) => `
-        <li><span class="ms" aria-hidden="true">check_circle</span><span>${t(`feature.${cat}.${i + 1}`)}</span></li>`).join("");
+        <li><span class="ms" aria-hidden="true">check_circle</span><span>${t(`feature.${cat}.${i + 1}`)}</span></li>`).join("")
+    + (f.extra || []).map(k => `
+        <li><span class="ms" aria-hidden="true">straighten</span><span>${t(`feature.${cat}.${k}`)}</span></li>`).join("");
   const ladder = f.prices ? `
       <div class="feature-ladder">
         <span class="feature-ladder-label">${t("feature.ladder")}</span>
@@ -528,7 +530,8 @@ function featureHTML(cat, items){
           <p>${t(`feature.${cat}.text`)}</p>
           <ul class="feature-points">${points}
           </ul>${ladder}
-          <div class="feature-actions">${actions}</div>
+          <div class="feature-actions">${actions}</div>${f.note ? `
+          <p class="feature-note">${t(`feature.${cat}.note`)}</p>` : ""}
         </div>
       </div>`;
 }
